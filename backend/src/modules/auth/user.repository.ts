@@ -1,3 +1,4 @@
+import { ConflictError } from '../../shared/errors.js';
 import type { Role, UserRecord } from './user.js';
 
 export interface NewUser {
@@ -8,9 +9,9 @@ export interface NewUser {
 }
 
 /** Thrown by a repository when a user with the same email already exists. */
-export class EmailAlreadyRegisteredError extends Error {
+export class EmailAlreadyRegisteredError extends ConflictError {
   constructor() {
-    super('A user with this email address already exists');
+    super('EMAIL_ALREADY_REGISTERED', 'A user with this email address already exists');
     this.name = 'EmailAlreadyRegisteredError';
   }
 }

@@ -1,0 +1,26 @@
+import type { z } from 'zod';
+import { ValidationError, type ValidationDetail } from './errors.js';
+
+/** Turns Zod issues into one { field, message } entry per offending field. */
+function toDetails(issues: z.core.$ZodIssue[]): ValidationDetail[] {
+  return issues.flatMap((issue): ValidationDetail[] => {
+    if (issue.code === 'unrecognized_keys') {
+      return issue.keys.map((key) => ({ field: key, message: 'Unknown field' }));
+    }
+    // An empty path means the body itself is wrong, for example missing or not an object.
+    return [{ field: issue.path.join('.') || 'body', message: issue.message }];
+  });
+}
+
+/**
+ * Validates untrusted input against a schema and returns the parsed (normalised) value.
+ * The messages never contain the submitted values, so secrets such as passwords cannot leak.
+ * @throws ValidationError listing every invalid field.
+ */
+export function parseWith<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
+  const result = schema.safeParse(input);
+  if (!result.success) {
+    throw new ValidationError(toDetails(result.error.issues));
+  }
+  return result.data;
+}

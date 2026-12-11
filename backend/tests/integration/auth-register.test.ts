@@ -188,6 +188,14 @@ describe('POST /api/auth/register', () => {
       expect((response.body as ErrorBody).error.code).toBe('VALIDATION_ERROR');
     });
 
+    it('rejects an oversized body with 413 before reading it all', async () => {
+      const response = await register({ ...alice, name: 'n'.repeat(20_000) });
+
+      expect(response.status).toBe(413);
+      expect((response.body as ErrorBody).error.code).toBe('BAD_REQUEST');
+      expect(await database.user.count()).toBe(0);
+    });
+
     it('rejects malformed JSON with 400', async () => {
       const response = await request(app)
         .post('/api/auth/register')

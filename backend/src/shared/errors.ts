@@ -1,0 +1,28 @@
+/**
+ * Typed errors that services throw. They carry no HTTP knowledge; the error-handling
+ * middleware decides which status code each one becomes.
+ */
+
+export interface ValidationDetail {
+  field: string;
+  message: string;
+}
+
+/** The request data is malformed or breaks a validation rule. */
+export class ValidationError extends Error {
+  constructor(readonly details: ValidationDetail[]) {
+    super('Request validation failed');
+    this.name = 'ValidationError';
+  }
+}
+
+/** The request conflicts with the current state of a resource, such as a duplicate. */
+export class ConflictError extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'ConflictError';
+  }
+}
