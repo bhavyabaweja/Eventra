@@ -5,5 +5,11 @@ import express, { type Express } from 'express';
  * so tests can exercise it directly through Supertest.
  */
 export function createApp(): Express {
-  return express();
+  const app = express();
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
+
+  return app;
 }
