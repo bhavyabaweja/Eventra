@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: eventra-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-eventra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: eventra_dev
+    ports:
+      # Bound to localhost only so the database is not exposed to the network
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - eventra-pgdata:/var/lib/postgresql/data
+      # Runs once, on first start of an empty data volume
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eventra} -d eventra_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  eventra-pgdata:

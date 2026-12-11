@@ -1,0 +1,5 @@
+# Normalise line endings so Windows (CRLF) does not create noisy diffs
+* text=auto eol=lf
+
+# Shell scripts must stay LF to run inside Linux containers
+*.sh text eol=lf
