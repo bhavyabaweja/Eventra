@@ -31,4 +31,8 @@ export class PrismaUserRepository implements UserRepository {
       throw error;
     }
   }
+
+  findByEmail(_email: string): Promise<UserRecord | null> {
+    return Promise.reject(new Error('not implemented'));
+  }
 }

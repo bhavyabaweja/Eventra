@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { InvalidCredentialsError } from './auth.errors.js';
 import { AuthService } from './auth.service.js';
 import type { PasswordHasher } from './password-hasher.js';
-import type { UserRecord } from './user.js';
+import type { TokenIssuer } from './token-issuer.js';
+import type { Role, UserRecord } from './user.js';
 import {
   EmailAlreadyRegisteredError,
   type NewUser,
@@ -10,11 +12,30 @@ import {
 
 const input = { name: 'Alice Example', email: 'alice@example.com', password: 'Correct-Horse-9' };
 const FAKE_HASH = 'fake-hash-value';
+const FAKE_TOKEN = 'fake.jwt.token';
+
+const storedUser: UserRecord = {
+  id: '22222222-2222-4222-8222-222222222222',
+  name: 'Alice Example',
+  email: 'alice@example.com',
+  passwordHash: 'stored-hash-of-the-correct-password',
+  role: 'USER',
+  createdAt: new Date('2030-01-01T00:00:00.000Z'),
+};
+
+interface SetupOptions {
+  hashFails?: boolean;
+  emailTaken?: boolean;
+  /** The account that already exists, if any. */
+  existingUser?: UserRecord;
+}
 
 /** In-memory fakes that record how the service used them. */
-function setup(options: { hashFails?: boolean; emailTaken?: boolean } = {}) {
+function setup(options: SetupOptions = {}) {
   const createdUsers: NewUser[] = [];
   const hashedPasswords: string[] = [];
+  const verifications: { password: string; hash: string | null }[] = [];
+  const issuedFor: { id: string; role: Role }[] = [];
 
   const passwordHasher: PasswordHasher = {
     hash: (plainTextPassword) => {
@@ -22,6 +43,13 @@ function setup(options: { hashFails?: boolean; emailTaken?: boolean } = {}) {
       return options.hashFails
         ? Promise.reject(new Error('hashing failed'))
         : Promise.resolve(FAKE_HASH);
+    },
+    // Behaves like a real hasher: only the right password against the right hash matches
+    verify: (password, hash) => {
+      verifications.push({ password, hash });
+      return Promise.resolve(
+        hash !== null && hash === storedUser.passwordHash && password === input.password,
+      );
     },
   };
 
@@ -36,9 +64,24 @@ function setup(options: { hashFails?: boolean; emailTaken?: boolean } = {}) {
       };
       return Promise.resolve(record);
     },
+    findByEmail: (email) =>
+      Promise.resolve(options.existingUser?.email === email ? options.existingUser : null),
   };
 
-  return { service: new AuthService({ users, passwordHasher }), createdUsers, hashedPasswords };
+  const tokenIssuer: TokenIssuer = {
+    issue: (subject) => {
+      issuedFor.push(subject);
+      return FAKE_TOKEN;
+    },
+  };
+
+  return {
+    service: new AuthService({ users, passwordHasher, tokenIssuer }),
+    createdUsers,
+    hashedPasswords,
+    verifications,
+    issuedFor,
+  };
 }
 
 describe('AuthService.register', () => {
@@ -97,5 +140,100 @@ describe('AuthService.register', () => {
 
     await expect(service.register(input)).rejects.toThrow('hashing failed');
     expect(createdUsers).toEqual([]);
+  });
+});
+
+/** The error a promise rejects with, typed for the assertions that follow. */
+async function rejectionOf(promise: Promise<unknown>): Promise<InvalidCredentialsError> {
+  try {
+    await promise;
+  } catch (error) {
+    return error as InvalidCredentialsError;
+  }
+  throw new Error('expected the promise to reject');
+}
+
+describe('AuthService.login', () => {
+  const credentials = { email: 'alice@example.com', password: 'Correct-Horse-9' };
+
+  describe('with correct credentials', () => {
+    it('returns the issued token together with the public user, without the hash', async () => {
+      const { service } = setup({ existingUser: storedUser });
+
+      const result = await service.login(credentials);
+
+      expect(result).toEqual({
+        token: FAKE_TOKEN,
+        user: {
+          id: storedUser.id,
+          name: storedUser.name,
+          email: storedUser.email,
+          role: 'USER',
+          createdAt: storedUser.createdAt,
+        },
+      });
+      expect(JSON.stringify(result)).not.toContain(storedUser.passwordHash);
+    });
+
+    it('verifies the password against the stored hash', async () => {
+      const { service, verifications } = setup({ existingUser: storedUser });
+
+      await service.login(credentials);
+
+      expect(verifications).toEqual([
+        { password: credentials.password, hash: storedUser.passwordHash },
+      ]);
+    });
+
+    it('issues the token for the stored id and role, so an admin gets an ADMIN token', async () => {
+      const admin = { ...storedUser, role: 'ADMIN' } as const;
+      const { service, issuedFor } = setup({ existingUser: admin });
+
+      const result = await service.login(credentials);
+
+      expect(issuedFor).toEqual([{ id: admin.id, role: 'ADMIN' }]);
+      expect(result.user.role).toBe('ADMIN');
+    });
+  });
+
+  describe('with incorrect credentials', () => {
+    it('rejects a wrong password with InvalidCredentialsError and issues no token', async () => {
+      const { service, issuedFor } = setup({ existingUser: storedUser });
+
+      await expect(
+        service.login({ ...credentials, password: 'Wrong-Password-1' }),
+      ).rejects.toBeInstanceOf(InvalidCredentialsError);
+      expect(issuedFor).toEqual([]);
+    });
+
+    it('rejects an unknown email with InvalidCredentialsError and issues no token', async () => {
+      const { service, issuedFor } = setup();
+
+      await expect(service.login(credentials)).rejects.toBeInstanceOf(InvalidCredentialsError);
+      expect(issuedFor).toEqual([]);
+    });
+
+    it('still checks a password for an unknown email, so timing does not reveal the account', async () => {
+      const { service, verifications } = setup();
+
+      await expect(service.login(credentials)).rejects.toBeInstanceOf(InvalidCredentialsError);
+
+      expect(verifications).toEqual([{ password: credentials.password, hash: null }]);
+    });
+
+    it('fails with the very same error for a wrong password and an unknown email', async () => {
+      const wrongPassword = await rejectionOf(
+        setup({ existingUser: storedUser }).service.login({
+          ...credentials,
+          password: 'Wrong-Password-1',
+        }),
+      );
+      const unknownEmail = await rejectionOf(setup().service.login(credentials));
+
+      expect(wrongPassword).toBeInstanceOf(InvalidCredentialsError);
+      expect(unknownEmail).toBeInstanceOf(InvalidCredentialsError);
+      expect(wrongPassword.code).toBe(unknownEmail.code);
+      expect(wrongPassword.message).toBe(unknownEmail.message);
+    });
   });
 });

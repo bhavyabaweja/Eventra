@@ -24,4 +24,7 @@ export interface UserRepository {
    *   database's unique index so concurrent registrations cannot both succeed.
    */
   create(user: NewUser): Promise<UserRecord>;
+
+  /** Finds a user by their (already normalised) email, or returns null if there is none. */
+  findByEmail(email: string): Promise<UserRecord | null>;
 }

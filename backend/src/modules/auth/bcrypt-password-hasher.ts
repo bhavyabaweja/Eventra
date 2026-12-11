@@ -8,4 +8,8 @@ export class BcryptPasswordHasher implements PasswordHasher {
   hash(plainTextPassword: string): Promise<string> {
     return bcrypt.hash(plainTextPassword, this.cost);
   }
+
+  verify(_plainTextPassword: string, _passwordHash: string | null): Promise<boolean> {
+    return Promise.reject(new Error('not implemented'));
+  }
 }

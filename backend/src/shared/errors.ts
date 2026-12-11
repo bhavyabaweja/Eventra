@@ -16,6 +16,17 @@ export class ValidationError extends Error {
   }
 }
 
+/** The caller could not be authenticated, for example wrong credentials or an invalid token. */
+export class UnauthorizedError extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'UnauthorizedError';
+  }
+}
+
 /** The request conflicts with the current state of a resource, such as a duplicate. */
 export class ConflictError extends Error {
   constructor(

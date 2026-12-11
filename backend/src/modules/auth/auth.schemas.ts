@@ -21,3 +21,12 @@ export const registerSchema = z.strictObject({
 });
 
 export type RegisterInput = z.output<typeof registerSchema>;
+
+/** What a client must send to log in. */
+export interface LoginInput {
+  email: string;
+  password: string;
+}
+
+// Placeholder that accepts everything, so the validation tests fail on behaviour, not on imports.
+export const loginSchema = z.custom<LoginInput>(() => true);

@@ -1,11 +1,18 @@
-import type { RegisterInput } from './auth.schemas.js';
+import type { LoginInput, RegisterInput } from './auth.schemas.js';
 import type { PasswordHasher } from './password-hasher.js';
+import type { TokenIssuer } from './token-issuer.js';
 import type { PublicUser, UserRecord } from './user.js';
 import type { UserRepository } from './user.repository.js';
 
 export interface AuthServiceDependencies {
   users: UserRepository;
   passwordHasher: PasswordHasher;
+  tokenIssuer: TokenIssuer;
+}
+
+export interface LoginResult {
+  token: string;
+  user: PublicUser;
 }
 
 /** Copies only the safe fields, so a password hash can never leak by accident. */
@@ -39,5 +46,13 @@ export class AuthService {
     });
 
     return toPublicUser(user);
+  }
+
+  /**
+   * Checks the credentials and issues an access token.
+   * @throws InvalidCredentialsError for a wrong password or an unknown email, identically.
+   */
+  login(_input: LoginInput): Promise<LoginResult> {
+    return Promise.reject(new Error('not implemented'));
   }
 }
