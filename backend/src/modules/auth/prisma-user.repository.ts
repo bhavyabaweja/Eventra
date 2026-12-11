@@ -32,7 +32,7 @@ export class PrismaUserRepository implements UserRepository {
     }
   }
 
-  findByEmail(_email: string): Promise<UserRecord | null> {
-    return Promise.reject(new Error('not implemented'));
+  findByEmail(email: string): Promise<UserRecord | null> {
+    return this.database.user.findUnique({ where: { email } });
   }
 }

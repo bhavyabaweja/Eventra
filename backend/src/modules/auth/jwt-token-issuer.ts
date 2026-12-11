@@ -1,3 +1,4 @@
+import jwt from 'jsonwebtoken';
 import type { Clock } from '../../shared/clock.js';
 import type { TokenIssuer } from './token-issuer.js';
 import type { Role } from './user.js';
@@ -15,9 +16,25 @@ export interface JwtTokenIssuerOptions {
 
 /** Issues HS256-signed JWTs with the claims sub, role, iat and exp (1 hour). */
 export class JwtTokenIssuer implements TokenIssuer {
-  constructor(private readonly options: JwtTokenIssuerOptions) {}
+  constructor(private readonly options: JwtTokenIssuerOptions) {
+    if (options.secret.length < MIN_SECRET_LENGTH) {
+      // Deliberately does not include the secret, so it cannot end up in logs
+      throw new Error(`The JWT secret must be at least ${MIN_SECRET_LENGTH} characters long`);
+    }
+  }
 
-  issue(_subject: { id: string; role: Role }): string {
-    throw new Error('not implemented');
+  issue(subject: { id: string; role: Role }): string {
+    const issuedAt = Math.floor(this.options.clock.now().getTime() / 1000);
+
+    return jwt.sign(
+      {
+        sub: subject.id,
+        role: subject.role,
+        iat: issuedAt,
+        exp: issuedAt + TOKEN_LIFETIME_SECONDS,
+      },
+      this.options.secret,
+      { algorithm: 'HS256' },
+    );
   }
 }

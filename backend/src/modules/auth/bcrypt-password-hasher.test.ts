@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BcryptPasswordHasher } from './bcrypt-password-hasher.js';
 
 const password = 'Correct-Horse-9';
@@ -57,6 +57,69 @@ describe('BcryptPasswordHasher', () => {
       const foreignHash = await bcrypt.hash(password, 4);
 
       expect(await hasher.verify(password, foreignHash)).toBe(true);
+    });
+  });
+
+  describe('verify with no stored hash (an unknown account)', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    /** The hashes bcrypt was asked to compare against, so we can inspect the dummy. */
+    function spyOnComparedHashes() {
+      const compare = vi.spyOn(bcrypt, 'compare');
+      return () => compare.mock.calls.map(([, hash]) => hash);
+    }
+
+    it('does the same work as for a real account: a dummy hash with the configured cost', async () => {
+      const comparedHashes = spyOnComparedHashes();
+
+      await new BcryptPasswordHasher(5).verify(password, null);
+
+      expect(comparedHashes()).toHaveLength(1);
+      expect(bcrypt.getRounds(comparedHashes()[0] ?? '')).toBe(5);
+    });
+
+    it('follows the configured cost rather than a fixed one', async () => {
+      const comparedHashes = spyOnComparedHashes();
+
+      await new BcryptPasswordHasher(4).verify(password, null);
+      await new BcryptPasswordHasher(6).verify(password, null);
+
+      expect(comparedHashes().map((hash) => bcrypt.getRounds(hash))).toEqual([4, 6]);
+    });
+
+    it('reuses one dummy hash instead of hashing again on every attempt', async () => {
+      const comparedHashes = spyOnComparedHashes();
+      const costlyHasher = new BcryptPasswordHasher(4);
+
+      await costlyHasher.verify(password, null);
+      await costlyHasher.verify('another-attempt', null);
+
+      const [first, second] = comparedHashes();
+      expect(first).toBeDefined();
+      expect(first).toBe(second);
+    });
+
+    it('uses a random dummy per hasher, so it is not a hard-coded value in the source', async () => {
+      const comparedHashes = spyOnComparedHashes();
+
+      await new BcryptPasswordHasher(4).verify(password, null);
+      await new BcryptPasswordHasher(4).verify(password, null);
+
+      const [first, second] = comparedHashes();
+      expect(first).not.toBe(second);
+    });
+
+    it('never accepts a password, even the one the dummy was made from', async () => {
+      const comparedHashes = spyOnComparedHashes();
+      const unknownAccountHasher = new BcryptPasswordHasher(4);
+
+      await unknownAccountHasher.verify(password, null);
+      const dummyHash = comparedHashes()[0] ?? '';
+
+      // Whatever the dummy was hashed from, verify() must say no
+      expect(dummyHash).toMatch(/^\$2[aby]\$04\$/);
+      expect(await unknownAccountHasher.verify('', null)).toBe(false);
+      expect(await unknownAccountHasher.verify(password, null)).toBe(false);
     });
   });
 });

@@ -1,3 +1,4 @@
+import { InvalidCredentialsError } from './auth.errors.js';
 import type { LoginInput, RegisterInput } from './auth.schemas.js';
 import type { PasswordHasher } from './password-hasher.js';
 import type { TokenIssuer } from './token-issuer.js';
@@ -52,7 +53,20 @@ export class AuthService {
    * Checks the credentials and issues an access token.
    * @throws InvalidCredentialsError for a wrong password or an unknown email, identically.
    */
-  login(_input: LoginInput): Promise<LoginResult> {
-    return Promise.reject(new Error('not implemented'));
+  async login(input: LoginInput): Promise<LoginResult> {
+    const user = await this.dependencies.users.findByEmail(input.email);
+
+    // Verify even when there is no such user (the hasher then checks a dummy hash), so an
+    // unknown email takes as long as a wrong password and cannot be told apart by timing.
+    const passwordMatches = await this.dependencies.passwordHasher.verify(
+      input.password,
+      user?.passwordHash ?? null,
+    );
+    if (!user || !passwordMatches) {
+      throw new InvalidCredentialsError();
+    }
+
+    const token = this.dependencies.tokenIssuer.issue({ id: user.id, role: user.role });
+    return { token, user: toPublicUser(user) };
   }
 }

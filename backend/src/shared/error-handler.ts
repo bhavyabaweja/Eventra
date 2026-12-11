@@ -1,5 +1,10 @@
 import type { ErrorRequestHandler, Response } from 'express';
-import { ConflictError, ValidationError, type ValidationDetail } from './errors.js';
+import {
+  ConflictError,
+  UnauthorizedError,
+  ValidationError,
+  type ValidationDetail,
+} from './errors.js';
 
 function sendError(
   res: Response,
@@ -26,6 +31,10 @@ function asClientHttpError(error: unknown): { status: number; type?: unknown } |
 export const errorHandler: ErrorRequestHandler = (error: unknown, _req, res, _next) => {
   if (error instanceof ValidationError) {
     sendError(res, 400, 'VALIDATION_ERROR', error.message, error.details);
+    return;
+  }
+  if (error instanceof UnauthorizedError) {
+    sendError(res, 401, error.code, error.message);
     return;
   }
   if (error instanceof ConflictError) {
