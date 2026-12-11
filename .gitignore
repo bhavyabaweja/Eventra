@@ -5,6 +5,9 @@ node_modules/
 dist/
 build/
 
+# Generated Prisma client (recreate with `npm run db:generate` in backend/)
+backend/src/generated/
+
 # Test and coverage output
 coverage/
 

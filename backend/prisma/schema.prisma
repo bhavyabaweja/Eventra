@@ -1,0 +1,79 @@
+// Money is stored as integer paise (INR). Timestamps are timestamptz, i.e. absolute UTC instants.
+// CHECK constraints cannot be expressed in Prisma; they live in hand-written migrations.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum EventCategory {
+  CONCERT
+  CONFERENCE
+  SPORTS
+  THEATRE
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String   @unique @db.VarChar(254)
+  passwordHash String   @map("password_hash") @db.VarChar(100)
+  name         String   @db.VarChar(100)
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  bookings Booking[]
+
+  @@map("users")
+}
+
+model Event {
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code           String        @unique @db.VarChar(50)
+  name           String        @db.VarChar(200)
+  venue          String        @db.VarChar(200)
+  category       EventCategory
+  startsAt       DateTime      @map("starts_at") @db.Timestamptz(3)
+  priceInPaise   Int           @map("price_in_paise")
+  totalCapacity  Int           @map("total_capacity")
+  seatsAvailable Int           @map("seats_available")
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  bookings Booking[]
+
+  @@index([startsAt])
+  @@map("events")
+}
+
+model Booking {
+  id                    String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId                String        @map("user_id") @db.Uuid
+  eventId               String        @map("event_id") @db.Uuid
+  tickets               Int
+  pricePerTicketInPaise Int           @map("price_per_ticket_in_paise")
+  totalPriceInPaise     BigInt        @map("total_price_in_paise")
+  status                BookingStatus @default(CONFIRMED)
+  bookedAt              DateTime      @default(now()) @map("booked_at") @db.Timestamptz(3)
+  cancelledAt           DateTime?     @map("cancelled_at") @db.Timestamptz(3)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Restrict)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@index([userId, bookedAt(sort: Desc)])
+  @@index([eventId, status])
+  @@map("bookings")
+}
