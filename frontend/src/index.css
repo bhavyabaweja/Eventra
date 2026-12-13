@@ -24,6 +24,8 @@
   --color-violet-soft: #ebddff;
   --color-lilac: #d3bbff;
   --color-plum: #3a206b;
+  --color-haze: #958da1;
+  --color-blush: #ffb4ab;
 
   --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Crimson Pro Variable', ui-serif, Georgia, serif;
@@ -31,6 +33,15 @@
 
   /* "backwards" so a finished entrance never overrides a hover transform */
   --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+  --animate-entrance: entrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+  @keyframes entrance {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
 
   @keyframes rise {
     from {
@@ -77,6 +88,16 @@
   }
   .field {
     @apply border-outline focus:border-violet focus:ring-violet/25 text-ink min-h-11 w-full min-w-0 rounded-md border bg-white px-3.5 text-sm tracking-normal normal-case transition-shadow outline-none focus:ring-3;
+  }
+  /* Fields on the dark sign-in screens */
+  .auth-label {
+    @apply text-smoke text-xs leading-4 font-bold tracking-wider uppercase;
+  }
+  .auth-field {
+    @apply border-ink-line bg-ink-1 text-paper placeholder:text-haze hover:border-haze focus:border-lilac focus:bg-ink-2 focus:ring-lilac w-full min-w-0 rounded border px-4 py-3.5 text-[15px] leading-6 transition-colors duration-200 outline-none focus:ring-1;
+  }
+  .on-dark .notice-error {
+    @apply border-blush/30 bg-blush/10 text-blush;
   }
   .label {
     @apply text-muted flex flex-col gap-1.5 text-xs font-bold tracking-wider uppercase;
