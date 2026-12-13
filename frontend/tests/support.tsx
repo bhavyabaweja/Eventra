@@ -61,7 +61,7 @@ export function signIn(role: 'USER' | 'ADMIN' = 'USER') {
   );
 }
 
-export function renderApp(path = '/') {
+export function renderApp(path = '/events') {
   const user = userEvent.setup();
   render(
     <MemoryRouter initialEntries={[path]}>

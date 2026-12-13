@@ -11,7 +11,7 @@ const dialog = (name: string) => within(screen.getByRole('dialog', { name }));
 describe('admin event management', () => {
   it('is linked from the navigation for admins', async () => {
     fakeApi({ 'GET /api/events': list });
-    const user = renderApp('/');
+    const user = renderApp('/events');
 
     await user.click(screen.getByRole('link', { name: 'Admin' }));
 

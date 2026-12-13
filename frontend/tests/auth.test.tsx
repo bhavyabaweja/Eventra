@@ -9,7 +9,7 @@ const session = {
 const noEvents = [200, { events: [] }] as [number, unknown];
 
 describe('protected routes', () => {
-  it.each(['/', '/bookings', '/admin'])(
+  it.each(['/events', '/bookings', '/admin'])(
     'sends a visitor from %s to the login page',
     async (path) => {
       const api = fakeApi({});
@@ -85,7 +85,7 @@ describe('logging in', () => {
       'GET /api/events': [401, apiError('TOKEN_EXPIRED', 'Access token has expired')],
     });
 
-    renderApp('/');
+    renderApp('/events');
 
     expect(await screen.findByText(/session has expired/i)).toBeInTheDocument();
     expect(localStorage.getItem('eventra.session')).toBeNull();
