@@ -3,3 +3,6 @@
 
 # Shell scripts must stay LF to run inside Linux containers
 *.sh text eol=lf
+
+# Session histories are copied byte for byte
+prompts/** -text

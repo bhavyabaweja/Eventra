@@ -139,4 +139,5 @@ Code then rebuilt as React components, replacing claims the app does not support
 
 **My reflection:** _to be written before submission._
 
-Raw, unedited chat exports belong in [`prompts/`](prompts/).
+Raw session histories are in [`prompts/`](prompts/), with what was redacted listed in
+[`prompts/REDACTIONS.md`](prompts/REDACTIONS.md).
