@@ -8,6 +8,43 @@ const list = [200, { events: [anEvent()] }] as [number, unknown];
 const row = () => screen.findByRole('article', { name: 'Midnight Jazz' });
 const dialog = (name: string) => within(screen.getByRole('dialog', { name }));
 
+describe('admin dashboard overview', () => {
+  const events = [
+    anEvent({ totalCapacity: 100, seatsAvailable: 40 }),
+    anEvent({ id: 'e2', name: 'Final Night', totalCapacity: 90, seatsAvailable: 0 }),
+  ];
+
+  /** The figure shown under a summary label. */
+  const figure = (summary: HTMLElement, label: string) =>
+    within(summary).getByText(label).nextElementSibling?.textContent;
+
+  it('totals the listed events', async () => {
+    fakeApi({ 'GET /api/events': [200, { events }] });
+    renderApp('/admin');
+
+    const summary = await screen.findByRole('region', { name: 'Box office summary' });
+
+    expect(figure(summary, 'Events listed')).toBe('2');
+    expect(figure(summary, 'Seats available')).toBe('40');
+    expect(figure(summary, 'Seats taken')).toBe('150');
+    expect(figure(summary, 'Sold out')).toBe('1');
+  });
+
+  it('shows how full each event is', async () => {
+    fakeApi({ 'GET /api/events': [200, { events }] });
+    renderApp('/admin');
+
+    const meter = await screen.findByRole('meter', { name: 'Midnight Jazz: seats taken' });
+
+    expect(meter).toHaveAttribute('aria-valuenow', '60');
+    expect(meter).toHaveAttribute('aria-valuemax', '100');
+    expect(screen.getByRole('meter', { name: 'Final Night: seats taken' })).toHaveAttribute(
+      'aria-valuenow',
+      '90',
+    );
+  });
+});
+
 describe('admin event management', () => {
   it('is linked from the navigation for admins', async () => {
     fakeApi({ 'GET /api/events': list });
