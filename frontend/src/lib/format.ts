@@ -20,14 +20,6 @@ export const formatDateTime = (iso: string): string =>
     minute: '2-digit',
   });
 
-export const dayAndMonth = (iso: string) => {
-  const date = new Date(iso);
-  return {
-    day: date.getDate(),
-    month: date.toLocaleString('en-IN', { month: 'short' }),
-  };
-};
-
 export const hasStarted = (startsAt: string): boolean => new Date(startsAt).getTime() <= Date.now();
 
 /** The value a datetime-local input needs: the local wall-clock time of an instant. */
