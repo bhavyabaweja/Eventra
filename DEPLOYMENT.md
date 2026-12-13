@@ -69,8 +69,6 @@ URL from the Render dashboard rather than guessing it: login requests are sent t
 - Register, log in, book a ticket, then cancel it.
 - Log in as the admin, then create and delete an event.
 
-Then add the live address to the README.
-
 ## Migrations
 
 Render runs `prisma migrate deploy` as part of every build. It applies only new migrations, never

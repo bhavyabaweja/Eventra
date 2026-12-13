@@ -6,6 +6,9 @@ A full-stack Event Ticket Booking System built as a TDD kata
 Browse concerts, conferences, sport and theatre, book and cancel tickets, and (for admins) manage
 events and seats.
 
+**Live demo:** <https://eventra-azure-beta.vercel.app/> (the API runs on a free plan and can take about
+a minute to wake on the first request).
+
 ![Eventra landing page](docs/screenshots/landing.jpg)
 
 ## Running the backend
@@ -123,10 +126,16 @@ and dialog in that run reported no violations; it does not replace testing with 
 `Co-authored-by` trailer. Stitch generated the landing page design and its images, which Claude
 Code then rebuilt as React components, replacing claims the app does not support.
 
-**How it was used:** reviewing the proposed stack and design, writing tests and implementation in
-red-green steps, debugging, auditing the history for secrets, designing the interface and drafting
-this documentation. I set the business rules and constraints, approved the early backend stages one
-by one, and let it work through the remaining backend and frontend with less supervision.
+**How it was used:**
+
+- **Planning:** reviewing the proposed stack and design. I set the business rules and constraints.
+- **Backend:** writing failing tests and then the implementation. I approved the early stages one by
+  one, then let it work through events and bookings with less supervision.
+- **Frontend:** building the interface from tests, then rebuilding the Stitch design and restyling
+  every page to match it.
+- **Checking:** driving the built app in a headless browser, which found bugs the tests had missed,
+  and running accessibility audits and secret scans of the history.
+- **Delivery:** the deployment configuration, the database setup script and this documentation.
 
 **My reflection:** _to be written before submission._
 
