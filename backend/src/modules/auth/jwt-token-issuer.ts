@@ -9,6 +9,13 @@ export const TOKEN_LIFETIME_SECONDS = 3600;
 /** HS256 needs a secret at least as long as its 256-bit output. */
 export const MIN_SECRET_LENGTH = 32;
 
+/** Refuses a weak secret. The message deliberately omits it, so it cannot end up in logs. */
+export function assertStrongSecret(secret: string): void {
+  if (secret.length < MIN_SECRET_LENGTH) {
+    throw new Error(`The JWT secret must be at least ${MIN_SECRET_LENGTH} characters long`);
+  }
+}
+
 export interface JwtTokenIssuerOptions {
   secret: string;
   clock: Clock;
@@ -17,10 +24,7 @@ export interface JwtTokenIssuerOptions {
 /** Issues HS256-signed JWTs with the claims sub, role, iat and exp (1 hour). */
 export class JwtTokenIssuer implements TokenIssuer {
   constructor(private readonly options: JwtTokenIssuerOptions) {
-    if (options.secret.length < MIN_SECRET_LENGTH) {
-      // Deliberately does not include the secret, so it cannot end up in logs
-      throw new Error(`The JWT secret must be at least ${MIN_SECRET_LENGTH} characters long`);
-    }
+    assertStrongSecret(options.secret);
   }
 
   issue(subject: { id: string; role: Role }): string {
