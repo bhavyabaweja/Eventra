@@ -53,10 +53,9 @@ change an existing admin's password.
 
 ### 4. Point the frontend at the API
 
-In [`frontend/vercel.json`](frontend/vercel.json), replace
-`https://replace-with-render-url.invalid` with your service URL, keeping `/api/:path*`. Copy it
-from the Render dashboard rather than guessing it: login requests are sent to this address.
-Commit and push.
+In [`frontend/vercel.json`](frontend/vercel.json), the `/api/:path*` rewrite points at
+`https://eventra-api-e1q5.onrender.com`. If you deploy your own copy, replace it with your service
+URL from the Render dashboard rather than guessing it: login requests are sent to this address.
 
 ### 5. Vercel
 
