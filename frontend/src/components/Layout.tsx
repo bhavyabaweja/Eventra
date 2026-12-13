@@ -17,7 +17,7 @@ export function Layout() {
             eventra<span className="text-lilac">.</span>
           </Link>
           <nav aria-label="Main" className="order-3 flex w-full gap-1 sm:order-2 sm:w-auto">
-            <NavLink to="/" end className={navClass}>
+            <NavLink to="/events" className={navClass}>
               Events
             </NavLink>
             <NavLink to="/bookings" className={navClass}>

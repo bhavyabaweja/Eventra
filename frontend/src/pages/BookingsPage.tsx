@@ -118,7 +118,7 @@ export function BookingsPage() {
       ) : bookings?.length === 0 ? (
         <EmptyState title="No bookings yet">
           <p>Your tickets will appear here.</p>
-          <Link to="/" className="btn-primary">
+          <Link to="/events" className="btn-primary">
             Explore events
           </Link>
         </EmptyState>

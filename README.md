@@ -6,7 +6,7 @@ A full-stack Event Ticket Booking System built as a TDD kata
 Browse concerts, conferences, sport and theatre, book and cancel tickets, and (for admins) manage
 events and seats.
 
-![Eventra events page](docs/screenshots/events.jpg)
+![Eventra landing page](docs/screenshots/landing.jpg)
 
 ## Running the backend
 
@@ -78,17 +78,21 @@ so images need an internet connection.
 The session token is kept in `localStorage`. That survives reloads but would be readable by an
 injected script; the one-hour expiry limits the exposure.
 
+The public landing page is at `/`; signed-in visitors browse and book at `/events`. The landing
+page's featured events are illustrative content, not records in the database.
+
 ## Screenshots
 
 | Events                                           | Booking                                         |
 | ------------------------------------------------ | ----------------------------------------------- |
-| ![Event grid](docs/screenshots/events-grid.jpg)  | ![Booking dialog](docs/screenshots/booking.jpg) |
-| ![My bookings](docs/screenshots/my-bookings.jpg) | ![Login](docs/screenshots/login.jpg)            |
-| ![Admin](docs/screenshots/admin.jpg)             | ![New event](docs/screenshots/admin-form.jpg)   |
+| ![Events](docs/screenshots/events.jpg)           | ![Booking dialog](docs/screenshots/booking.jpg) |
+| ![Event grid](docs/screenshots/events-grid.jpg)  | ![Login](docs/screenshots/login.jpg)            |
+| ![My bookings](docs/screenshots/my-bookings.jpg) | ![Admin](docs/screenshots/admin.jpg)            |
+| ![New event](docs/screenshots/admin-form.jpg)    |                                                 |
 
-| Mobile: events                                                                     | Mobile: bookings                                                                       |
-| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| <img src="docs/screenshots/mobile-events.jpg" width="260" alt="Events on a phone"> | <img src="docs/screenshots/mobile-bookings.jpg" width="260" alt="Bookings on a phone"> |
+| Mobile: landing                                                                           | Mobile: events                                                                     | Mobile: bookings                                                                       |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/mobile-landing.jpg" width="240" alt="Landing page on a phone"> | <img src="docs/screenshots/mobile-events.jpg" width="240" alt="Events on a phone"> | <img src="docs/screenshots/mobile-bookings.jpg" width="240" alt="Bookings on a phone"> |
 
 ## Test report
 
@@ -97,7 +101,7 @@ Run on 13 December 2026 with `npm test` in each folder.
 | Suite                                           | Test files | Tests | Result   |
 | ----------------------------------------------- | ---------- | ----- | -------- |
 | Backend (unit and integration, real PostgreSQL) | 22         | 404   | all pass |
-| Frontend (React Testing Library)                | 4          | 27    | all pass |
+| Frontend (React Testing Library)                | 5          | 36    | all pass |
 
 Backend coverage (`npm run test:coverage`): 97.2% statements, 95.1% branches, 100% functions.
 
@@ -106,7 +110,9 @@ including a phone-sized viewport.
 
 ## My AI Usage
 
-**Tool:** Claude Code (Anthropic). Commits it helped with carry a `Co-authored-by` trailer.
+**Tools:** Claude Code (Anthropic) and Google Stitch. Commits Claude Code helped with carry a
+`Co-authored-by` trailer. Stitch generated the landing page design and its images, which Claude
+Code then rebuilt as React components, replacing claims the app does not support.
 
 **How it was used:** reviewing the proposed stack and design, writing tests and implementation in
 red-green steps, debugging, auditing the history for secrets, designing the interface and drafting

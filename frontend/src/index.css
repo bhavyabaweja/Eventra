@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/bricolage-grotesque';
+@import './features/landing/landing.css';
 
 @theme {
   --color-ink: #15131b;

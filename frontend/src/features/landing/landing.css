@@ -1,0 +1,48 @@
+/* Design tokens and motion for the public landing page, taken from the Stitch design. */
+@theme {
+  --color-night: #141416;
+  --color-night-deep: #0e0e11;
+  --color-night-1: #1b1b1e;
+  --color-night-2: #1f1f22;
+  --color-night-3: #2a2a2d;
+  --color-night-line: #303033;
+  --color-cream: #f7f5f0;
+  --color-cream-line: #d5d0c5;
+  --color-smoke: #c8c5ca;
+  --color-slate: #4a4455;
+  --color-electric: #6d28d9;
+  --color-electric-deep: #5300b7;
+  --color-lavender: #d3bbff;
+  --color-plum: #3a206b;
+
+  --font-serif: 'Crimson Pro Variable', ui-serif, Georgia, serif;
+  --font-lato: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-code: 'Source Code Pro', ui-monospace, monospace;
+
+  --animate-rise: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Only while the landing page is on screen, so other pages keep instant scrolling */
+  html:has([data-landing]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The design sets headings in the serif, while the rest of the app uses its own display face */
+[data-landing] :is(h1, h2, h3) {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[data-landing] :focus-visible {
+  outline-color: var(--color-lavender);
+}

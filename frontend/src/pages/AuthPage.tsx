@@ -14,7 +14,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   if (user) {
     const from = (location.state as { from?: string } | null)?.from;
-    return <Navigate to={from ?? '/'} replace />;
+    return <Navigate to={from ?? '/events'} replace />;
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
