@@ -153,7 +153,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
         <footer className="text-smoke font-code flex flex-wrap items-center justify-between gap-4 pt-4 text-xs">
           <p>© 2027 Eventra India</p>
-          <p>A portfolio project</p>
+          <p>Discover experiences. Make memories.</p>
         </footer>
       </div>
     </div>
