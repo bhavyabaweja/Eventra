@@ -49,6 +49,23 @@ describe('logging in', () => {
     expect(localStorage.getItem('eventra.session')).toBeNull();
   });
 
+  it('starts the next login on the events page, not where the last person logged out', async () => {
+    signIn();
+    fakeApi({
+      'GET /api/bookings/me': [200, { bookings: [] }],
+      'POST /api/auth/login': [200, session],
+      'GET /api/events': noEvents,
+    });
+    const user = renderApp('/bookings');
+    await user.click(screen.getByRole('button', { name: 'Log out' }));
+
+    await user.type(screen.getByLabelText('Email'), 'asha@example.com');
+    await user.type(screen.getByLabelText('Password'), 'Correct-Horse-9');
+    await user.click(screen.getByRole('button', { name: 'Log in' }));
+
+    expect(await screen.findByText('No upcoming events yet')).toBeInTheDocument();
+  });
+
   it('shows why the login failed', async () => {
     fakeApi({
       'POST /api/auth/login': [401, apiError('INVALID_CREDENTIALS', 'Invalid email or password')],
