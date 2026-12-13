@@ -1,1 +1,70 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@theme {
+  --color-ink: #15131b;
+  --color-ink-soft: #221f2c;
+  --color-paper: #f7f4ee;
+  --color-line: #e5dfd4;
+  --color-muted: #6a6475;
+  --color-violet: #6a43f0;
+  --color-violet-dark: #5231c9;
+  --color-violet-soft: #ece6ff;
+  --color-lilac: #b9a6ff;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-violet outline-2 outline-offset-2;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-violet hover:bg-violet-dark disabled:bg-line disabled:text-muted text-white;
+  }
+  .btn-outline {
+    @apply btn border-line hover:border-ink border bg-white disabled:opacity-40;
+  }
+  .btn-danger {
+    @apply btn bg-red-700 text-white hover:bg-red-800;
+  }
+  .field {
+    @apply border-line focus:border-violet min-h-11 w-full min-w-0 rounded-xl border bg-white px-3.5 text-sm outline-none;
+  }
+  .label {
+    @apply text-muted flex flex-col gap-1.5 text-xs font-semibold tracking-wide uppercase;
+  }
+  .eyebrow {
+    @apply text-violet text-xs font-bold tracking-[0.18em] uppercase;
+  }
+  .notice-error {
+    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800;
+  }
+  .notice-success {
+    @apply rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900;
+  }
+}
+
+dialog {
+  margin: auto;
+}
+dialog::backdrop {
+  background: rgb(21 19 27 / 0.7);
+  backdrop-filter: blur(4px);
+}
