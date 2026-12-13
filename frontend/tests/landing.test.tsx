@@ -63,9 +63,9 @@ describe('the landing page', () => {
     const user = renderApp('/');
 
     await user.click(screen.getAllByRole('link', { name: /Explore Events/ })[0]!);
-    await user.type(screen.getByLabelText('Email'), 'asha@example.com');
+    await user.type(screen.getByLabelText('Email Address'), 'asha@example.com');
     await user.type(screen.getByLabelText('Password'), 'Correct-Horse-9');
-    await user.click(screen.getByRole('button', { name: 'Log in' }));
+    await user.click(screen.getByRole('button', { name: 'Sign In' }));
 
     expect(await screen.findByText('No upcoming events yet')).toBeInTheDocument();
   });
