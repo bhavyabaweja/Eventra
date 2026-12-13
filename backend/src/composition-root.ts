@@ -2,7 +2,10 @@ import type { AppDependencies } from './app.js';
 import { AuthService } from './modules/auth/auth.service.js';
 import { BcryptPasswordHasher } from './modules/auth/bcrypt-password-hasher.js';
 import { JwtTokenIssuer } from './modules/auth/jwt-token-issuer.js';
+import { JwtTokenVerifier } from './modules/auth/jwt-token-verifier.js';
 import { PrismaUserRepository } from './modules/auth/prisma-user.repository.js';
+import { EventService } from './modules/events/event.service.js';
+import { PrismaEventRepository } from './modules/events/prisma-event.repository.js';
 import { systemClock, type Clock } from './shared/clock.js';
 import type { PrismaClient } from './shared/database.js';
 
@@ -17,12 +20,16 @@ export interface AppConfig {
 
 /** The one place where concrete implementations are chosen and connected. */
 export function buildAppDependencies(database: PrismaClient, config: AppConfig): AppDependencies {
-  const users = new PrismaUserRepository(database);
-  const passwordHasher = new BcryptPasswordHasher(config.bcryptCost);
-  const tokenIssuer = new JwtTokenIssuer({
-    secret: config.jwtSecret,
-    clock: config.clock ?? systemClock,
-  });
+  const clock = config.clock ?? systemClock;
+  const jwt = { secret: config.jwtSecret, clock };
 
-  return { authService: new AuthService({ users, passwordHasher, tokenIssuer }) };
+  return {
+    authService: new AuthService({
+      users: new PrismaUserRepository(database),
+      passwordHasher: new BcryptPasswordHasher(config.bcryptCost),
+      tokenIssuer: new JwtTokenIssuer(jwt),
+    }),
+    tokenVerifier: new JwtTokenVerifier(jwt),
+    eventService: new EventService({ events: new PrismaEventRepository(database), clock }),
+  };
 }

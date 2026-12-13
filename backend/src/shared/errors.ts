@@ -38,6 +38,17 @@ export class ForbiddenError extends Error {
   }
 }
 
+/** The thing the request is about does not exist. */
+export class NotFoundError extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'NotFoundError';
+  }
+}
+
 /** The request conflicts with the current state of a resource, such as a duplicate. */
 export class ConflictError extends Error {
   constructor(

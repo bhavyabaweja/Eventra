@@ -2,6 +2,7 @@ import type { ErrorRequestHandler, Response } from 'express';
 import {
   ConflictError,
   ForbiddenError,
+  NotFoundError,
   UnauthorizedError,
   ValidationError,
   type ValidationDetail,
@@ -40,6 +41,10 @@ export const errorHandler: ErrorRequestHandler = (error: unknown, _req, res, _ne
   }
   if (error instanceof ForbiddenError) {
     sendError(res, 403, error.code, error.message);
+    return;
+  }
+  if (error instanceof NotFoundError) {
+    sendError(res, 404, error.code, error.message);
     return;
   }
   if (error instanceof ConflictError) {

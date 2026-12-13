@@ -1,4 +1,4 @@
-import type { z } from 'zod';
+import { z } from 'zod';
 import { ValidationError, type ValidationDetail } from './errors.js';
 
 /** Turns Zod issues into one { field, message } entry per offending field. */
@@ -10,6 +10,18 @@ function toDetails(issues: z.core.$ZodIssue[]): ValidationDetail[] {
     // An empty path means the body itself is wrong, for example missing or not an object.
     return [{ field: issue.path.join('.') || 'body', message: issue.message }];
   });
+}
+
+/**
+ * Checks an id taken from the URL. Something that is not a UUID cannot name any record, so it is
+ * reported as not found instead of reaching the database.
+ */
+export function requireId(value: unknown, notFound: () => Error): string {
+  const result = z.guid().safeParse(value);
+  if (!result.success) {
+    throw notFound();
+  }
+  return result.data;
 }
 
 /**
