@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { CATEGORIES, CATEGORY_LABELS } from '../../api/types';
 import { FILTER_NAMES } from './query';
 
@@ -8,6 +8,10 @@ interface EventFiltersProps {
 }
 
 export function EventFilters({ values, onSearch }: EventFiltersProps) {
+  // Small screens start with the essentials, so events stay near the top
+  const [showAll, setShowAll] = useState(false);
+  const extra = showAll ? '' : 'max-sm:hidden';
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -39,7 +43,7 @@ export function EventFilters({ values, onSearch }: EventFiltersProps) {
           defaultValue={initial('name')}
         />
       </label>
-      <label className="label col-span-2 md:col-span-1">
+      <label className={`label col-span-2 md:col-span-1 ${extra}`}>
         Venue
         <input
           name="venue"
@@ -48,7 +52,7 @@ export function EventFilters({ values, onSearch }: EventFiltersProps) {
           defaultValue={initial('venue')}
         />
       </label>
-      <label className="label">
+      <label className="label max-sm:col-span-2">
         Category
         <select name="category" className="field" defaultValue={initial('category')}>
           <option value="">All</option>
@@ -59,15 +63,15 @@ export function EventFilters({ values, onSearch }: EventFiltersProps) {
           ))}
         </select>
       </label>
-      <label className="label">
+      <label className={`label ${extra}`}>
         From
         <input name="from" type="date" className="field" defaultValue={initial('from')} />
       </label>
-      <label className="label">
+      <label className={`label ${extra}`}>
         To
         <input name="to" type="date" className="field" defaultValue={initial('to')} />
       </label>
-      <label className="label">
+      <label className={`label ${extra}`}>
         Min price (₹)
         <input
           name="minPrice"
@@ -77,7 +81,7 @@ export function EventFilters({ values, onSearch }: EventFiltersProps) {
           defaultValue={initial('minPrice')}
         />
       </label>
-      <label className="label">
+      <label className={`label ${extra}`}>
         Max price (₹)
         <input
           name="maxPrice"
@@ -87,6 +91,14 @@ export function EventFilters({ values, onSearch }: EventFiltersProps) {
           defaultValue={initial('maxPrice')}
         />
       </label>
+      <button
+        type="button"
+        className="text-violet col-span-2 min-h-11 text-sm font-semibold sm:hidden"
+        aria-expanded={showAll}
+        onClick={() => setShowAll(!showAll)}
+      >
+        {showAll ? 'Fewer filters' : 'More filters'}
+      </button>
       <div className="col-span-2 flex items-end gap-2 md:col-span-1">
         <button type="submit" className="btn-primary flex-1">
           Search

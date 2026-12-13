@@ -3,8 +3,10 @@
 A full-stack Event Ticket Booking System built as a TDD kata
 (Node.js, Express 5, TypeScript, PostgreSQL, Prisma, React, Tailwind).
 
-> Work in progress. This README will be completed with setup instructions,
-> screenshots and a test report as the project develops.
+Browse concerts, conferences, sport and theatre, book and cancel tickets, and (for admins) manage
+events and seats.
+
+![Eventra events page](docs/screenshots/events.jpg)
 
 ## Running the backend
 
@@ -58,8 +60,59 @@ Errors are always `{ "error": { "code", "message", "details"? } }`.
 - Tokens are stateless, so they cannot be revoked before their one-hour expiry. There is no rate
   limiting on login.
 
+## Running the frontend
+
+With the backend running:
+
+```powershell
+cd frontend
+npm ci
+npm run dev                   # http://localhost:5173
+```
+
+The dev server forwards `/api` to `http://localhost:3000` (set `API_URL` to change it). Log in as
+the admin with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from your `.env`. For sample events, run
+`npm run seed:demo` in `backend`. Photography is loaded from [Unsplash](https://unsplash.com/license),
+so images need an internet connection.
+
+The session token is kept in `localStorage`. That survives reloads but would be readable by an
+injected script; the one-hour expiry limits the exposure.
+
+## Screenshots
+
+| Events                                           | Booking                                         |
+| ------------------------------------------------ | ----------------------------------------------- |
+| ![Event grid](docs/screenshots/events-grid.jpg)  | ![Booking dialog](docs/screenshots/booking.jpg) |
+| ![My bookings](docs/screenshots/my-bookings.jpg) | ![Login](docs/screenshots/login.jpg)            |
+| ![Admin](docs/screenshots/admin.jpg)             | ![New event](docs/screenshots/admin-form.jpg)   |
+
+| Mobile: events                                                                     | Mobile: bookings                                                                       |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/mobile-events.jpg" width="260" alt="Events on a phone"> | <img src="docs/screenshots/mobile-bookings.jpg" width="260" alt="Bookings on a phone"> |
+
+## Test report
+
+Run on 13 December 2026 with `npm test` in each folder.
+
+| Suite                                           | Test files | Tests | Result   |
+| ----------------------------------------------- | ---------- | ----- | -------- |
+| Backend (unit and integration, real PostgreSQL) | 22         | 404   | all pass |
+| Frontend (React Testing Library)                | 4          | 27    | all pass |
+
+Backend coverage (`npm run test:coverage`): 97.2% statements, 95.1% branches, 100% functions.
+
+The user and admin journeys were also run in a real browser against the built app and API,
+including a phone-sized viewport.
+
 ## My AI Usage
 
-_To be written before submission. It must cover which AI tools were used,
-how they were used, and a reflection on their impact on the workflow.
-Raw, unedited chat exports belong in [`prompts/`](prompts/)._
+**Tool:** Claude Code (Anthropic). Commits it helped with carry a `Co-authored-by` trailer.
+
+**How it was used:** reviewing the proposed stack and design, writing tests and implementation in
+red-green steps, debugging, auditing the history for secrets, designing the interface and drafting
+this documentation. I set the business rules and constraints, approved the early backend stages one
+by one, and let it work through the remaining backend and frontend with less supervision.
+
+**My reflection:** _to be written before submission._
+
+Raw, unedited chat exports belong in [`prompts/`](prompts/).
