@@ -1,6 +1,7 @@
 import gathering from '../../assets/landing/gathering.jpg';
-import { Icon, type IconName } from './icons';
-import { CONTAINER, Kicker, Reveal } from './ui';
+import { Icon, type IconName } from '../../components/icons';
+import { CONTAINER } from '../../components/layout-classes';
+import { Kicker, Reveal } from './ui';
 
 const STEPS: { title: string; icon: IconName; text: string }[] = [
   {
@@ -25,7 +26,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-label="How Eventra works"
-      className="border-cream-line scroll-mt-20 border-b py-16 md:py-24"
+      className="border-line scroll-mt-20 border-b py-16 md:py-24"
     >
       <div className={`${CONTAINER} grid items-start gap-8 lg:grid-cols-12 lg:gap-16`}>
         <Reveal className="flex flex-col gap-6 lg:col-span-5">
@@ -35,7 +36,7 @@ export function HowItWorks() {
               From quiet curiosity to front-row energy.
             </h2>
           </div>
-          <div className="border-cream-line aspect-[4/3] overflow-hidden rounded-lg border">
+          <div className="border-line aspect-[4/3] overflow-hidden rounded-lg border">
             <img
               src={gathering}
               alt="Friends arriving together at an evening cultural gathering"
@@ -43,12 +44,12 @@ export function HowItWorks() {
               className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
-          <p className="font-code text-slate text-xs">
+          <p className="font-code text-muted text-xs">
             Live seat counts · Upfront INR pricing · Cancel before the event starts
           </p>
         </Reveal>
 
-        <ol className="divide-cream-line border-cream-line divide-y border-y lg:col-span-7">
+        <ol className="divide-line border-line divide-y border-y lg:col-span-7">
           {STEPS.map((step, index) => (
             <li key={step.title}>
               <Reveal delay={index * 100}>
@@ -56,11 +57,11 @@ export function HowItWorks() {
                   <div className="flex items-center gap-2 sm:col-span-4">
                     <Icon
                       name={step.icon}
-                      className="text-electric-deep size-6 transition-transform duration-300 group-hover:scale-125"
+                      className="text-violet-dark size-6 transition-transform duration-300 group-hover:scale-125"
                     />
                     <h3 className="text-[28px]">{step.title}</h3>
                   </div>
-                  <p className="text-slate text-lg leading-7 text-pretty sm:col-span-8">
+                  <p className="text-muted text-lg leading-7 text-pretty sm:col-span-8">
                     {step.text}
                   </p>
                 </div>

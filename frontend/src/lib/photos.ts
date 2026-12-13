@@ -38,9 +38,6 @@ const BY_CODE: Record<string, string> = {
   'DEMO-KATHAK': 'photo-1514306191717-452ec28c7814',
 };
 
-export const HERO_PHOTO = 'photo-1492684223066-81342ee5ff30';
-export const AUTH_PHOTO = 'photo-1429962714451-bb934ecdc4ec';
-
 export const photoUrl = (id: string, width: number): string =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=70`;
 

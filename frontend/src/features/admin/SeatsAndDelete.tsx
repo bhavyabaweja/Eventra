@@ -44,7 +44,7 @@ export function AddSeats({ event, onClose, onSaved }: ActionProps) {
   }
 
   return (
-    <Modal title="Add seats" onClose={onClose}>
+    <Modal title="Add seats" eyebrow="Box office" onClose={onClose}>
       <p className="text-muted">
         {event.name} has {event.seatsAvailable} of {event.totalCapacity} seats available.
       </p>
@@ -67,7 +67,7 @@ export function DeleteEvent({ event, onClose, onSaved }: ActionProps) {
   const { error, busy, run } = useAction(onSaved);
 
   return (
-    <Modal title="Delete event" onClose={onClose}>
+    <Modal title="Delete event" eyebrow="Box office" onClose={onClose}>
       <p>
         Permanently delete <strong>{event.name}</strong>? This cannot be undone.
       </p>

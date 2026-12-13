@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import heroConcert from '../../assets/landing/hero-concert.jpg';
 import heroPerformer from '../../assets/landing/hero-performer.jpg';
-import { CONTAINER, Cta } from './ui';
+import { CONTAINER } from '../../components/layout-classes';
+import { Cta } from './ui';
 
 const FACTS = [
   { value: '4 Worlds', label: 'Concert to theatre' },
@@ -38,7 +39,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="border-night-line bg-night from-night via-night-1 to-plum/40 text-cream overflow-hidden border-b bg-gradient-to-br"
+      className="on-dark border-ink-line bg-ink from-ink via-ink-1 to-plum/40 text-paper overflow-hidden border-b bg-gradient-to-br"
     >
       <div
         className={`${CONTAINER} grid items-center gap-8 pt-12 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:gap-12`}
@@ -46,9 +47,9 @@ export function Hero() {
         <div className="flex flex-col items-start gap-6 lg:col-span-7">
           <p
             style={enter(0)}
-            className="animate-rise border-night-line bg-night-2/70 font-code text-smoke flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs tracking-wider uppercase"
+            className="animate-rise border-ink-line bg-ink-2/70 font-code text-smoke flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs tracking-wider uppercase"
           >
-            <span className="bg-lavender size-2 animate-pulse rounded-full" />
+            <span className="bg-lilac size-2 animate-pulse rounded-full" />
             India Live Season 2027
           </p>
           <h1
@@ -56,7 +57,7 @@ export function Hero() {
             style={enter(80)}
             className="animate-rise text-4xl leading-[1.1] text-balance sm:text-5xl md:text-7xl md:leading-[1.06]"
           >
-            Discover experiences. <em className="text-lavender font-normal">Make memories.</em>
+            Discover experiences. <em className="text-lilac font-normal">Make memories.</em>
           </h1>
           <p
             style={enter(160)}
@@ -72,19 +73,19 @@ export function Hero() {
             </Cta>
             <a
               href="#featured"
-              className="border-night-line hover:border-lavender hover:bg-night-3 inline-flex items-center rounded-full border px-6 py-4 text-sm font-bold tracking-wide transition duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
+              className="border-ink-line hover:border-lilac hover:bg-ink-3 inline-flex items-center rounded-full border px-6 py-4 text-sm font-bold tracking-wide transition duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
             >
               View Featured Lineup
             </a>
           </div>
           <dl
             style={enter(320)}
-            className="animate-rise border-night-line mt-4 grid w-full max-w-lg grid-cols-3 gap-4 border-t pt-6"
+            className="animate-rise border-ink-line mt-4 grid w-full max-w-lg grid-cols-3 gap-4 border-t pt-6"
           >
             {FACTS.map(({ value, label }) => (
               <div key={label} className="flex flex-col-reverse justify-end">
                 <dt className="font-code text-smoke text-xs leading-4">{label}</dt>
-                <dd className="font-serif text-2xl font-semibold sm:text-[28px]">{value}</dd>
+                <dd className="font-display text-2xl font-semibold sm:text-[28px]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -94,18 +95,18 @@ export function Hero() {
           style={enter(200)}
           className="animate-rise relative pb-12 md:pr-8 md:pb-16 lg:col-span-5"
         >
-          <div className="border-night-line bg-night-2 relative aspect-[4/5] overflow-hidden rounded-lg border">
+          <div className="border-ink-line bg-ink-2 relative aspect-[4/5] overflow-hidden rounded-lg border">
             <img
               ref={mainRef}
               src={heroConcert}
               alt="Outdoor concert at night under warm and violet stage lights"
               className="h-full w-full scale-110 object-cover"
             />
-            <div className="from-night/80 absolute inset-0 bg-gradient-to-t to-transparent" />
+            <div className="from-ink/80 absolute inset-0 bg-gradient-to-t to-transparent" />
           </div>
           <div
             ref={insetRef}
-            className="border-night-line bg-night-3 absolute -right-2 -bottom-2 hidden aspect-[3/4] w-44 overflow-hidden rounded-lg border shadow-2xl sm:block md:right-0 md:w-52"
+            className="border-ink-line bg-ink-3 absolute -right-2 -bottom-2 hidden aspect-[3/4] w-44 overflow-hidden rounded-lg border shadow-2xl sm:block md:right-0 md:w-52"
           >
             <img
               src={heroPerformer}
@@ -113,9 +114,9 @@ export function Hero() {
               className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
-          <div className="border-night-line bg-night/80 absolute right-4 bottom-16 left-4 flex items-center justify-between gap-4 rounded-lg border p-4 backdrop-blur-md sm:right-auto sm:bottom-6 sm:max-w-xs md:bottom-8">
+          <div className="border-ink-line bg-ink/80 absolute right-4 bottom-16 left-4 flex items-center justify-between gap-4 rounded-lg border p-4 backdrop-blur-md sm:right-auto sm:bottom-6 sm:max-w-xs md:bottom-8">
             <div>
-              <p className="font-code text-lavender text-xs uppercase">Illustrative · Mumbai</p>
+              <p className="font-code text-lilac text-xs uppercase">Illustrative · Mumbai</p>
               <p className="font-bold">Echoes at Mahalaxmi</p>
             </div>
             <p className="font-code text-sm tabular-nums">₹1,999</p>

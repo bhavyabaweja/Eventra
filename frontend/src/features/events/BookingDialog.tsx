@@ -38,9 +38,9 @@ export function BookingDialog({ event, onClose, onChanged }: BookingDialogProps)
   }
 
   return (
-    <Modal title="Book tickets" onClose={onClose}>
+    <Modal title="Book tickets" eyebrow="Reserve your seats" onClose={onClose}>
       <div>
-        <p className="font-display text-xl font-bold">{event.name}</p>
+        <p className="font-display text-2xl font-semibold">{event.name}</p>
         <p className="text-muted text-sm">
           {event.venue} · {formatDateTime(event.startsAt)}
         </p>
@@ -48,7 +48,7 @@ export function BookingDialog({ event, onClose, onChanged }: BookingDialogProps)
       {booked !== null ? (
         <>
           <div role="status" className="notice-success">
-            <p className="font-display text-lg font-bold">You’re going!</p>
+            <p className="font-display text-2xl font-semibold">You’re going!</p>
             <p>
               {booked} {booked === 1 ? 'ticket is' : 'tickets are'} confirmed.
             </p>
@@ -65,7 +65,7 @@ export function BookingDialog({ event, onClose, onChanged }: BookingDialogProps)
       ) : (
         <>
           <div className="border-line flex items-center justify-between gap-4 border-y border-dashed py-4">
-            <label className="flex flex-col gap-1 text-sm font-semibold" htmlFor="tickets">
+            <label className="flex flex-col gap-1 text-sm font-bold" htmlFor="tickets">
               Tickets
               <span className="text-muted font-normal">{event.seatsAvailable} seats left</span>
             </label>
@@ -87,7 +87,7 @@ export function BookingDialog({ event, onClose, onChanged }: BookingDialogProps)
                 max={event.seatsAvailable}
                 value={tickets}
                 onChange={(change) => setWanted(Math.trunc(Number(change.target.value)) || 1)}
-                className="field !w-20 text-center text-lg font-bold"
+                className="field font-code !w-20 text-center !text-lg"
               />
               <button
                 type="button"
@@ -104,7 +104,11 @@ export function BookingDialog({ event, onClose, onChanged }: BookingDialogProps)
             <span className="text-muted text-sm">
               {tickets} × {formatPrice(event.priceInPaise)}
             </span>
-            <span data-testid="total" className="font-display text-3xl font-extrabold">
+            <span
+              key={tickets}
+              data-testid="total"
+              className="font-code animate-rise text-3xl font-semibold tabular-nums"
+            >
               {formatPrice(tickets * event.priceInPaise)}
             </span>
           </div>

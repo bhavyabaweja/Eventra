@@ -1,17 +1,19 @@
 import { Link } from 'react-router';
-import { CONTAINER, Cta, Kicker, Reveal } from './ui';
+import { CONTAINER } from '../../components/layout-classes';
+import { Logo } from '../../components/Logo';
+import { Cta, Kicker, Reveal } from './ui';
 
 export function ClosingCta({ signedIn }: { signedIn: boolean }) {
   return (
     <section
       aria-label="Join Eventra"
-      className="border-night-line bg-night text-cream border-b py-16 md:py-24"
+      className="on-dark border-ink-line bg-ink text-paper border-b py-16 md:py-24"
     >
       <Reveal className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 text-center md:px-8">
-        <Kicker dark>Join Eventra</Kicker>
+        <Kicker>Join Eventra</Kicker>
         <h2 className="text-4xl leading-[1.1] text-balance md:text-7xl md:leading-[1.06]">
           Your next unforgettable evening starts with{' '}
-          <em className="text-lavender font-normal">one seat.</em>
+          <em className="text-lilac font-normal">one seat.</em>
         </h2>
         <p className="text-smoke max-w-xl text-lg leading-7 text-pretty">
           {signedIn
@@ -41,7 +43,7 @@ export function ClosingCta({ signedIn }: { signedIn: boolean }) {
 
 const CITIES = ['Mumbai', 'Bengaluru', 'New Delhi'];
 
-const footerLink = 'transition-colors hover:text-lavender';
+const footerLink = 'transition-colors hover:text-lilac';
 
 export function LandingFooter({ signedIn }: { signedIn: boolean }) {
   const platform = [
@@ -55,11 +57,11 @@ export function LandingFooter({ signedIn }: { signedIn: boolean }) {
   ];
 
   return (
-    <footer className="bg-night-deep text-cream py-12">
+    <footer className="on-dark bg-ink-deep text-paper py-12">
       <div className={CONTAINER}>
-        <div className="border-night-line grid gap-8 border-b pb-10 md:grid-cols-12">
+        <div className="border-ink-line grid gap-8 border-b pb-10 md:grid-cols-12">
           <div className="flex flex-col gap-2 md:col-span-5">
-            <p className="font-serif text-[28px] font-semibold">Eventra</p>
+            <Logo className="self-start" />
             <p className="text-smoke max-w-sm text-[15px] text-balance">
               Discover experiences. Make memories. Live concerts, conferences, sports and theatre
               across India.

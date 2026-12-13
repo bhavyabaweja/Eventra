@@ -1,21 +1,43 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/bricolage-grotesque';
-@import './features/landing/landing.css';
+@import '@fontsource-variable/crimson-pro';
+@import '@fontsource-variable/crimson-pro/wght-italic.css';
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+@import '@fontsource/source-code-pro/500.css';
 
+/* One set of tokens for every page, taken from the Stitch design. */
 @theme {
-  --color-ink: #15131b;
-  --color-ink-soft: #221f2c;
-  --color-paper: #f7f4ee;
-  --color-line: #e5dfd4;
-  --color-muted: #6a6475;
-  --color-violet: #6a43f0;
-  --color-violet-dark: #5231c9;
-  --color-violet-soft: #ece6ff;
-  --color-lilac: #b9a6ff;
+  --color-ink: #141416;
+  --color-ink-deep: #0e0e11;
+  --color-ink-1: #1b1b1e;
+  --color-ink-2: #1f1f22;
+  --color-ink-3: #2a2a2d;
+  --color-ink-line: #303033;
+  --color-paper: #f7f5f0;
+  --color-line: #d5d0c5;
+  /* Dark enough for form borders to be seen against white */
+  --color-outline: #7b7486;
+  --color-muted: #4a4455;
+  --color-smoke: #c8c5ca;
+  --color-violet: #6d28d9;
+  --color-violet-dark: #5300b7;
+  --color-violet-soft: #ebddff;
+  --color-lilac: #d3bbff;
+  --color-plum: #3a206b;
 
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Crimson Pro Variable', ui-serif, Georgia, serif;
+  --font-code: 'Source Code Pro', ui-monospace, monospace;
+
+  /* "backwards" so a finished entrance never overrides a hover transform */
+  --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
 }
 
 @layer base {
@@ -25,48 +47,84 @@
   h1,
   h2,
   h3 {
-    @apply font-display tracking-tight;
+    @apply font-display font-semibold;
+    letter-spacing: -0.01em;
   }
   :focus-visible {
     @apply outline-violet outline-2 outline-offset-2;
   }
+  .on-dark :focus-visible {
+    @apply outline-lilac;
+  }
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed;
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-bold tracking-wide whitespace-nowrap transition duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 disabled:translate-y-0 disabled:cursor-not-allowed;
 }
 
 @layer components {
   .btn-primary {
-    @apply btn bg-violet hover:bg-violet-dark disabled:bg-line disabled:text-muted text-white;
+    @apply btn bg-violet hover:bg-violet-dark hover:shadow-violet/30 disabled:bg-line disabled:text-muted text-white hover:shadow-lg disabled:shadow-none;
   }
   .btn-outline {
-    @apply btn border-line hover:border-ink border bg-white disabled:opacity-40;
+    @apply btn border-line hover:border-violet hover:text-violet-dark border bg-white/60 disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply btn text-paper hover:border-lilac hover:bg-ink-3 border border-white/30;
   }
   .btn-danger {
-    @apply btn bg-red-700 text-white hover:bg-red-800;
+    @apply btn bg-red-700 text-white hover:bg-red-800 disabled:opacity-50;
   }
   .field {
-    @apply border-line focus:border-violet min-h-11 w-full min-w-0 rounded-xl border bg-white px-3.5 text-sm outline-none;
+    @apply border-outline focus:border-violet focus:ring-violet/25 text-ink min-h-11 w-full min-w-0 rounded-md border bg-white px-3.5 text-sm tracking-normal normal-case transition-shadow outline-none focus:ring-3;
   }
   .label {
-    @apply text-muted flex flex-col gap-1.5 text-xs font-semibold tracking-wide uppercase;
+    @apply text-muted flex flex-col gap-1.5 text-xs font-bold tracking-wider uppercase;
   }
   .eyebrow {
-    @apply text-violet text-xs font-bold tracking-[0.18em] uppercase;
+    @apply text-violet-dark font-code text-xs font-medium tracking-wider uppercase;
+  }
+  .on-dark .eyebrow {
+    @apply text-lilac;
+  }
+  .card {
+    @apply border-line rounded-lg border bg-white;
+  }
+  .card-hover {
+    @apply hover:border-violet-dark hover:shadow-ink/10 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl;
   }
   .notice-error {
-    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800;
+    @apply rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800;
   }
   .notice-success {
-    @apply rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900;
+    @apply animate-rise rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900;
   }
 }
 
 dialog {
   margin: auto;
 }
+dialog[open] {
+  animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
 dialog::backdrop {
-  background: rgb(21 19 27 / 0.7);
-  backdrop-filter: blur(4px);
+  background: rgb(20 20 22 / 0.75);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Only while the landing page is on screen, so other pages keep instant scrolling */
+  html:has([data-landing]) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

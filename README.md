@@ -94,6 +94,10 @@ page's featured events are illustrative content, not records in the database.
 | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/mobile-landing.jpg" width="240" alt="Landing page on a phone"> | <img src="docs/screenshots/mobile-events.jpg" width="240" alt="Events on a phone"> | <img src="docs/screenshots/mobile-bookings.jpg" width="240" alt="Bookings on a phone"> |
 
+| Mobile: admin                                                                              |
+| ------------------------------------------------------------------------------------------ |
+| <img src="docs/screenshots/mobile-admin.jpg" width="240" alt="Admin dashboard on a phone"> |
+
 ## Test report
 
 Run on 13 December 2026 with `npm test` in each folder.
@@ -101,12 +105,13 @@ Run on 13 December 2026 with `npm test` in each folder.
 | Suite                                           | Test files | Tests | Result   |
 | ----------------------------------------------- | ---------- | ----- | -------- |
 | Backend (unit and integration, real PostgreSQL) | 22         | 404   | all pass |
-| Frontend (React Testing Library)                | 5          | 36    | all pass |
+| Frontend (React Testing Library)                | 6          | 39    | all pass |
 
 Backend coverage (`npm run test:coverage`): 97.2% statements, 95.1% branches, 100% functions.
 
 The user and admin journeys were also run in a real browser against the built app and API,
-including a phone-sized viewport.
+including phone and tablet viewports. An automated accessibility audit (axe-core) of each screen
+and dialog in that run reported no violations; it does not replace testing with a screen reader.
 
 ## My AI Usage
 

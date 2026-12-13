@@ -49,7 +49,7 @@ export function EventForm({ event, onClose, onSaved }: EventFormProps) {
   }
 
   return (
-    <Modal title={event ? 'Edit event' : 'New event'} onClose={onClose}>
+    <Modal title={event ? 'Edit event' : 'New event'} eyebrow="Box office" onClose={onClose}>
       <form onSubmit={(submitted) => void submit(submitted)} className="grid grid-cols-2 gap-4">
         <label className="label col-span-2 sm:col-span-1">
           Event code

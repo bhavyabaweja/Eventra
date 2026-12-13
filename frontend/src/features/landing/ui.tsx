@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { Icon } from './icons';
+import { Icon } from '../../components/icons';
 
-/** The width and gutters every section shares. */
-export const CONTAINER = 'mx-auto max-w-7xl px-6 md:px-8';
+const VARIANTS = { solid: 'btn-primary', ghost: 'btn-ghost', outline: 'btn-outline' };
 
-const VARIANTS = {
-  solid: 'bg-electric text-white hover:bg-electric-deep hover:shadow-lg hover:shadow-electric/30',
-  ghost: 'border border-night-line text-cream hover:border-lavender hover:bg-night-3',
-  outline: 'border border-cream-line text-night hover:border-electric hover:text-electric',
-};
-
-const SIZES = { small: 'px-6 py-2.5', medium: 'px-6 py-4', large: 'px-8 py-4' };
+const SIZES = { small: '', large: 'px-8 py-4' };
 
 export function Cta({
   to,
@@ -29,10 +22,7 @@ export function Cta({
   className?: string;
 }) {
   return (
-    <Link
-      to={to}
-      className={`group/cta inline-flex items-center justify-center gap-2 rounded-full text-sm font-bold tracking-wide whitespace-nowrap transition duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
-    >
+    <Link to={to} className={`group/cta ${VARIANTS[variant]} ${SIZES[size]} ${className}`}>
       {children}
       {arrow && (
         <Icon
@@ -44,14 +34,8 @@ export function Cta({
   );
 }
 
-export function Kicker({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return (
-    <p
-      className={`font-code mb-2 text-xs font-medium tracking-wider uppercase ${dark ? 'text-lavender' : 'text-electric-deep'}`}
-    >
-      {children}
-    </p>
-  );
+export function Kicker({ children }: { children: ReactNode }) {
+  return <p className="eyebrow mb-2">{children}</p>;
 }
 
 /** Fades its content up the first time it scrolls into view. */

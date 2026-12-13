@@ -2,13 +2,14 @@ import { useCallback, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import type { Event } from '../api/types';
 import { useAuth } from '../auth/auth-context';
-import { Photo } from '../components/Photo';
+import heroImage from '../assets/landing/hero-concert.jpg';
+import { CONTAINER } from '../components/layout-classes';
+import { PageHero } from '../components/PageHero';
 import { EmptyState, LoadFailed, Skeletons } from '../components/states';
 import { BookingDialog } from '../features/events/BookingDialog';
 import { EventCard } from '../features/events/EventCard';
 import { EventFilters } from '../features/events/EventFilters';
 import { eventsPath } from '../features/events/query';
-import { HERO_PHOTO, photoUrl } from '../lib/photos';
 import { useResource } from '../lib/useResource';
 
 export function EventsPage() {
@@ -27,32 +28,29 @@ export function EventsPage() {
 
   return (
     <>
-      <section className="bg-ink relative overflow-hidden text-white">
-        <Photo src={photoUrl(HERO_PHOTO, 1600)} className="absolute inset-0 opacity-50" />
-        <div className="from-ink via-ink/80 absolute inset-0 bg-gradient-to-r to-transparent" />
-        <div className="relative mx-auto max-w-6xl px-4 pt-16 pb-24 sm:px-6 sm:pt-24 sm:pb-32">
-          <p className="eyebrow !text-lilac">Discover what’s on</p>
-          <h1 className="mt-4 max-w-2xl text-5xl leading-[1.02] font-extrabold sm:text-7xl">
-            Find your next night out.
-          </h1>
-          <p className="mt-5 max-w-md text-lg text-white/75">
-            Live music, big ideas, match days and opening nights. Pick your seats in seconds.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Discover what’s on"
+        title={
+          <>
+            Find your next <em className="text-lilac font-normal">night out.</em>
+          </>
+        }
+        description="Live music, big ideas, match days and opening nights. Pick your seats in seconds."
+        image={heroImage}
+      />
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-20 sm:px-6">
-        <div className="relative -mt-12">
+      <div className={`${CONTAINER} flex flex-col gap-12 pb-24`}>
+        <div className="animate-rise relative -mt-12">
           <EventFilters values={filters} onSearch={setFilters} />
         </div>
 
         <section aria-labelledby="upcoming" className="flex flex-col gap-6">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 id="upcoming" className="text-3xl font-bold">
+            <h2 id="upcoming" className="text-3xl md:text-[40px]">
               {filtered ? 'Search results' : 'Upcoming events'}
             </h2>
             {events && (
-              <p className="text-muted text-sm">
+              <p className="text-muted font-code text-xs uppercase">
                 {events.length} {events.length === 1 ? 'event' : 'events'}
               </p>
             )}
@@ -67,8 +65,14 @@ export function EventsPage() {
             </EmptyState>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {events?.map((event) => (
-                <EventCard key={event.id} event={event} onBook={() => setBookingId(event.id)} />
+              {events?.map((event, index) => (
+                <div
+                  key={event.id}
+                  className="animate-rise flex *:w-full"
+                  style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}
+                >
+                  <EventCard event={event} onBook={() => setBookingId(event.id)} />
+                </div>
               ))}
             </div>
           )}

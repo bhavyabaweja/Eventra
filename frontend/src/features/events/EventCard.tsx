@@ -1,12 +1,11 @@
 import { useId } from 'react';
 import { CATEGORY_LABELS, type Event } from '../../api/types';
 import { Photo } from '../../components/Photo';
-import { dayAndMonth, formatDateTime, formatPrice, hasStarted } from '../../lib/format';
+import { formatDateTime, formatPrice, hasStarted } from '../../lib/format';
 import { eventPhoto } from '../../lib/photos';
 
 export function EventCard({ event, onBook }: { event: Event; onBook: () => void }) {
   const titleId = useId();
-  const { day, month } = dayAndMonth(event.startsAt);
   const started = hasStarted(event.startsAt);
   const soldOut = event.seatsAvailable === 0;
   const scarce = !soldOut && event.seatsAvailable <= 10;
@@ -14,32 +13,35 @@ export function EventCard({ event, onBook }: { event: Event; onBook: () => void 
   return (
     <article
       aria-labelledby={titleId}
-      className="group border-line flex flex-col overflow-hidden rounded-3xl border bg-white transition-shadow hover:shadow-xl hover:shadow-black/10"
+      className="group card card-hover flex flex-col overflow-hidden"
     >
-      <div className="relative">
-        <Photo src={eventPhoto(event)} className={`aspect-[4/3] ${soldOut ? 'grayscale' : ''}`} />
-        <p className="bg-paper absolute top-3 left-3 flex w-14 flex-col items-center rounded-2xl py-2 leading-none">
-          <span className="font-display text-2xl font-extrabold">{day}</span>
-          <span className="text-muted mt-1 text-xs font-semibold uppercase">{month}</span>
-        </p>
-        <p className="bg-ink/80 absolute right-3 bottom-3 rounded-full px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+      <div className="relative overflow-hidden">
+        <Photo
+          src={eventPhoto(event)}
+          className={`aspect-[16/10] *:transition-transform *:duration-700 group-hover:*:scale-105 ${soldOut ? 'grayscale' : ''}`}
+        />
+        <p className="border-ink-line bg-ink/80 font-code text-paper absolute top-4 left-4 rounded-full border px-4 py-1 text-xs uppercase backdrop-blur-md">
           {CATEGORY_LABELS[event.category]}
         </p>
       </div>
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <div className="flex flex-col gap-1">
-          <h3 id={titleId} className="text-xl leading-tight font-bold">
+      <div className="flex flex-1 flex-col">
+        <div className="flex flex-col gap-1 p-6 pb-4">
+          <p className="font-code text-violet-dark text-xs uppercase tabular-nums">
+            {formatDateTime(event.startsAt)}
+          </p>
+          <h3 id={titleId} className="text-[26px] leading-8">
             {event.name}
           </h3>
-          <p className="text-muted text-sm">{event.venue}</p>
-          <p className="text-muted text-sm">{formatDateTime(event.startsAt)}</p>
+          <p className="text-muted text-[15px]">{event.venue}</p>
         </div>
-        <div className="border-line mt-auto flex items-end justify-between gap-3 border-t border-dashed pt-4">
+        <div className="border-line mt-auto flex items-center justify-between gap-3 border-t px-6 pt-4 pb-6">
           <div>
-            <p className="font-display text-xl font-bold">
+            <p className="font-code text-xl font-semibold tabular-nums">
               {event.priceInPaise === 0 ? 'Free' : formatPrice(event.priceInPaise)}
             </p>
-            <p className={`text-xs font-medium ${scarce ? 'text-red-700' : 'text-muted'}`}>
+            <p
+              className={`text-xs font-medium ${scarce ? 'font-bold text-red-700' : 'text-muted'}`}
+            >
               {soldOut ? 'No seats left' : `${event.seatsAvailable} seats left`}
             </p>
           </div>

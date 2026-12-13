@@ -1,9 +1,5 @@
-import '@fontsource-variable/crimson-pro';
-import '@fontsource-variable/crimson-pro/wght-italic.css';
-import '@fontsource/lato/400.css';
-import '@fontsource/lato/700.css';
-import '@fontsource/source-code-pro/500.css';
 import { useEffect } from 'react';
+import { SkipLink } from '../components/SkipLink';
 import { useAuth } from '../auth/auth-context';
 import { Categories } from '../features/landing/Categories';
 import { ClosingCta, LandingFooter } from '../features/landing/ClosingSections';
@@ -24,9 +20,10 @@ export function LandingPage() {
   }, []);
 
   return (
-    <div id="top" data-landing className="bg-cream font-lato text-night min-h-screen">
+    <div id="top" data-landing className="bg-paper font-sans text-ink min-h-screen">
+      <SkipLink />
       <LandingHeader signedIn={signedIn} />
-      <main>
+      <main id="content" tabIndex={-1} className="outline-none">
         <Hero />
         <FeaturedEvents />
         <Categories />

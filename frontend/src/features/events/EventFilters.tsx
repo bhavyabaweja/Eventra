@@ -32,7 +32,7 @@ export function EventFilters({ values, onSearch }: EventFiltersProps) {
       // Remounting on a new query keeps the inputs in step with the address bar
       key={values.toString()}
       onSubmit={submit}
-      className="border-line grid grid-cols-2 gap-3 rounded-3xl border bg-white p-4 shadow-xl shadow-black/5 sm:p-5 md:grid-cols-4"
+      className="card shadow-ink/10 grid grid-cols-2 gap-3 p-4 shadow-xl sm:p-6 md:grid-cols-4"
     >
       <label className="label col-span-2 md:col-span-1">
         Event name
@@ -93,7 +93,7 @@ export function EventFilters({ values, onSearch }: EventFiltersProps) {
       </label>
       <button
         type="button"
-        className="text-violet col-span-2 min-h-11 text-sm font-semibold sm:hidden"
+        className="text-violet-dark col-span-2 min-h-11 cursor-pointer text-sm font-bold sm:hidden"
         aria-expanded={showAll}
         onClick={() => setShowAll(!showAll)}
       >

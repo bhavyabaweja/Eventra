@@ -1,9 +1,12 @@
-import { Link, NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 import { useAuth } from '../auth/auth-context';
+import { CONTAINER, HEADER } from './layout-classes';
+import { Logo } from './Logo';
+import { SkipLink } from './SkipLink';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap ${
-    isActive ? 'bg-white/10 text-white' : 'text-white/70 hover:text-white'
+  `relative py-2 text-sm font-bold tracking-wide whitespace-nowrap transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-lilac after:transition-transform after:duration-300 ${
+    isActive ? 'text-paper' : 'text-smoke after:scale-x-0 hover:text-paper hover:after:scale-x-100'
   }`;
 
 export function Layout() {
@@ -11,12 +14,13 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="bg-ink sticky top-0 z-20 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6">
-          <Link to="/" className="font-display text-2xl font-extrabold tracking-tight">
-            eventra<span className="text-lilac">.</span>
-          </Link>
-          <nav aria-label="Main" className="order-3 flex w-full gap-1 sm:order-2 sm:w-auto">
+      <SkipLink />
+      <header className={HEADER}>
+        <div
+          className={`${CONTAINER} flex flex-wrap items-center justify-between gap-x-6 py-3 md:h-20 md:py-0`}
+        >
+          <Logo />
+          <nav aria-label="Main" className="order-3 flex w-full gap-7 pt-2 md:order-2 md:w-auto">
             <NavLink to="/events" className={navClass}>
               Events
             </NavLink>
@@ -29,37 +33,33 @@ export function Layout() {
               </NavLink>
             )}
           </nav>
-          <div className="order-2 flex items-center gap-3 sm:order-3">
-            <span className="hidden text-sm text-white/60 md:inline">{user?.name}</span>
-            <button
-              type="button"
-              onClick={logout}
-              className="btn border border-white/20 hover:border-white"
-            >
+          <div className="order-2 flex items-center gap-4 md:order-3">
+            <span className="text-smoke hidden text-sm lg:inline">{user?.name}</span>
+            <button type="button" onClick={logout} className="btn-ghost">
               Log out
             </button>
           </div>
         </div>
       </header>
-      <main className="flex-1">
+      <main id="content" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
-      <footer className="border-line text-muted border-t px-4 py-8 text-center text-sm">
-        Eventra · Photography from{' '}
-        <a className="underline" href="https://unsplash.com" target="_blank" rel="noreferrer">
-          Unsplash
-        </a>
+      <footer className="on-dark bg-ink-deep text-smoke py-8">
+        <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-4`}>
+          <Logo className="text-paper" />
+          <p className="font-code text-xs">
+            Event photography from{' '}
+            <a
+              className="hover:text-lilac underline"
+              href="https://unsplash.com"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Unsplash
+            </a>
+          </p>
+        </div>
       </footer>
-    </div>
-  );
-}
-
-/** The heading band shared by the pages that sit below the header. */
-export function PageHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <div className="flex flex-col gap-2">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 className="text-4xl font-extrabold sm:text-5xl">{title}</h1>
     </div>
   );
 }
