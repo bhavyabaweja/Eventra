@@ -4,6 +4,8 @@ import { BcryptPasswordHasher } from './modules/auth/bcrypt-password-hasher.js';
 import { JwtTokenIssuer } from './modules/auth/jwt-token-issuer.js';
 import { JwtTokenVerifier } from './modules/auth/jwt-token-verifier.js';
 import { PrismaUserRepository } from './modules/auth/prisma-user.repository.js';
+import { BookingService } from './modules/bookings/booking.service.js';
+import { PrismaBookingRepository } from './modules/bookings/prisma-booking.repository.js';
 import { EventService } from './modules/events/event.service.js';
 import { PrismaEventRepository } from './modules/events/prisma-event.repository.js';
 import { systemClock, type Clock } from './shared/clock.js';
@@ -31,5 +33,6 @@ export function buildAppDependencies(database: PrismaClient, config: AppConfig):
     }),
     tokenVerifier: new JwtTokenVerifier(jwt),
     eventService: new EventService({ events: new PrismaEventRepository(database), clock }),
+    bookingService: new BookingService({ bookings: new PrismaBookingRepository(database), clock }),
   };
 }
