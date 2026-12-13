@@ -27,6 +27,17 @@ export class UnauthorizedError extends Error {
   }
 }
 
+/** The caller is authenticated but not allowed to do this, for example a non-admin. */
+export class ForbiddenError extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'ForbiddenError';
+  }
+}
+
 /** The request conflicts with the current state of a resource, such as a duplicate. */
 export class ConflictError extends Error {
   constructor(

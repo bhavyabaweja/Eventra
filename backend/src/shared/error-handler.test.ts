@@ -2,7 +2,7 @@ import express from 'express';
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { errorHandler } from './error-handler.js';
-import { ConflictError, ValidationError } from './errors.js';
+import { ConflictError, ForbiddenError, UnauthorizedError, ValidationError } from './errors.js';
 
 /** A minimal app whose only route throws whatever error it is given. */
 function appThrowing(error: Error) {
@@ -26,6 +26,24 @@ describe('errorHandler', () => {
     expect(response.body).toEqual({
       error: { code: 'VALIDATION_ERROR', message: 'Request validation failed', details },
     });
+  });
+
+  it('maps an UnauthorizedError to 401 using its own code', async () => {
+    const response = await request(appThrowing(new UnauthorizedError('NO_ENTRY', 'Sign in'))).get(
+      '/boom',
+    );
+
+    expect(response.status).toBe(401);
+    expect(response.body).toEqual({ error: { code: 'NO_ENTRY', message: 'Sign in' } });
+  });
+
+  it('maps a ForbiddenError to 403 using its own code', async () => {
+    const response = await request(appThrowing(new ForbiddenError('NOT_ALLOWED', 'Nope'))).get(
+      '/boom',
+    );
+
+    expect(response.status).toBe(403);
+    expect(response.body).toEqual({ error: { code: 'NOT_ALLOWED', message: 'Nope' } });
   });
 
   it('maps a ConflictError to 409 using its own code', async () => {
