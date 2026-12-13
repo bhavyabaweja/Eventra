@@ -16,14 +16,14 @@ interface DemoEvent {
 
 // prettier-ignore
 const DEMO_EVENTS: DemoEvent[] = [
-  { code: 'DEMO-MONSOON', name: 'Monsoon Sessions Live', venue: 'Jio World Garden, Mumbai', category: 'CONCERT', inDays: 9, rupees: 2499, capacity: 1200 },
-  { code: 'DEMO-JAZZ', name: 'Midnight Jazz Quartet', venue: 'The Piano Man, New Delhi', category: 'CONCERT', inDays: 14, rupees: 1200, capacity: 90, seatsLeft: 6 },
-  { code: 'DEMO-DEVSUMMIT', name: 'Craft Developer Summit', venue: 'NIMHANS Convention Centre, Bengaluru', category: 'CONFERENCE', inDays: 21, rupees: 3500, capacity: 600 },
-  { code: 'DEMO-DESIGN', name: 'Design Matters India', venue: 'T-Hub, Hyderabad', category: 'CONFERENCE', inDays: 34, rupees: 1800, capacity: 350 },
-  { code: 'DEMO-MARATHON', name: 'Coastal City Marathon', venue: 'Marine Drive, Mumbai', category: 'SPORTS', inDays: 27, rupees: 900, capacity: 5000 },
-  { code: 'DEMO-HOOPS', name: 'Pro Basketball Finals', venue: 'Kanteerava Indoor Stadium, Bengaluru', category: 'SPORTS', inDays: 18, rupees: 750, capacity: 4000, seatsLeft: 0 },
-  { code: 'DEMO-TEMPEST', name: 'The Tempest, Reimagined', venue: 'Prithvi Theatre, Mumbai', category: 'THEATRE', inDays: 12, rupees: 600, capacity: 200 },
-  { code: 'DEMO-KATHAK', name: 'Stories in Motion', venue: 'Kamani Auditorium, New Delhi', category: 'THEATRE', inDays: 45, rupees: 850, capacity: 630 },
+  { code: 'DEMO-MONSOON', name: 'Monsoon Sessions Live', venue: 'Jio World Garden, Mumbai', category: 'CONCERT', inDays: 63, rupees: 2499, capacity: 1200 },
+  { code: 'DEMO-JAZZ', name: 'Midnight Jazz Quartet', venue: 'The Piano Man, New Delhi', category: 'CONCERT', inDays: 98, rupees: 1200, capacity: 90, seatsLeft: 6 },
+  { code: 'DEMO-DEVSUMMIT', name: 'Craft Developer Summit', venue: 'NIMHANS Convention Centre, Bengaluru', category: 'CONFERENCE', inDays: 147, rupees: 3500, capacity: 600 },
+  { code: 'DEMO-DESIGN', name: 'Design Matters India', venue: 'T-Hub, Hyderabad', category: 'CONFERENCE', inDays: 238, rupees: 1800, capacity: 350 },
+  { code: 'DEMO-MARATHON', name: 'Coastal City Marathon', venue: 'Marine Drive, Mumbai', category: 'SPORTS', inDays: 189, rupees: 900, capacity: 5000 },
+  { code: 'DEMO-HOOPS', name: 'Pro Basketball Finals', venue: 'Kanteerava Indoor Stadium, Bengaluru', category: 'SPORTS', inDays: 126, rupees: 750, capacity: 4000, seatsLeft: 0 },
+  { code: 'DEMO-TEMPEST', name: 'The Tempest, Reimagined', venue: 'Prithvi Theatre, Mumbai', category: 'THEATRE', inDays: 84, rupees: 600, capacity: 200 },
+  { code: 'DEMO-KATHAK', name: 'Stories in Motion', venue: 'Kamani Auditorium, New Delhi', category: 'THEATRE', inDays: 315, rupees: 850, capacity: 630 },
 ];
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -31,7 +31,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const EVENING_UTC = { hours: 13, minutes: 30 };
 
 /**
- * Adds sample events for local development, dated relative to `now` so they stay upcoming.
+ * Adds sample events for development and demos, dated two to ten months after `now`.
  * Events whose code already exists are left alone. Returns how many were added.
  */
 export async function seedDemoEvents(events: EventRepository, now: Date): Promise<number> {
