@@ -6,6 +6,7 @@
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
     "seed:admin": "tsx src/seed.ts",
+    "seed:demo": "tsx src/seed-demo.ts",
     "test": "vitest run",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
