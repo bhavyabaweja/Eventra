@@ -1,0 +1,28 @@
+# Render Blueprint for the API. No secrets live here: Render asks for the values marked
+# "sync: false" and generates the token-signing secret itself.
+services:
+  - type: web
+    name: eventra-api
+    runtime: node
+    plan: free
+    # Keep this in the same region as the Neon database. It cannot be changed later.
+    region: singapore
+    rootDir: backend
+    # NODE_ENV=production would otherwise skip the build tools. Migrations run over the
+    # direct (unpooled) connection, and a failed one stops the deploy.
+    buildCommand: >-
+      npm ci --include=dev && npm run db:generate && npm run build &&
+      DATABASE_URL="$DIRECT_URL" npm run db:migrate:deploy
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      # Neon pooled connection string, used by the running API
+      - key: DATABASE_URL
+        sync: false
+      # Neon direct connection string, used only for migrations
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

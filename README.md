@@ -81,6 +81,10 @@ injected script; the one-hour expiry limits the exposure.
 The public landing page is at `/`; signed-in visitors browse and book at `/events`. The landing
 page's featured events are illustrative content, not records in the database.
 
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel, Render and Neon.
+
 ## Screenshots
 
 | Events                                           | Booking                                         |
@@ -104,7 +108,7 @@ Run on 13 December 2026 with `npm test` in each folder.
 
 | Suite                                           | Test files | Tests | Result   |
 | ----------------------------------------------- | ---------- | ----- | -------- |
-| Backend (unit and integration, real PostgreSQL) | 22         | 404   | all pass |
+| Backend (unit and integration, real PostgreSQL) | 22         | 405   | all pass |
 | Frontend (React Testing Library)                | 6          | 39    | all pass |
 
 Backend coverage (`npm run test:coverage`): 97.2% statements, 95.1% branches, 100% functions.
