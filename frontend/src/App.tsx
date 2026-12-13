@@ -2,6 +2,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { useAuth } from './auth/auth-context';
 import { AuthProvider } from './auth/AuthProvider';
 import { Layout } from './components/Layout';
+import { AdminPage } from './pages/AdminPage';
 import { AuthPage } from './pages/AuthPage';
 import { BookingsPage } from './pages/BookingsPage';
 import { EventsPage } from './pages/EventsPage';
@@ -11,6 +12,10 @@ function RequireAuth() {
   const { user } = useAuth();
   const location = useLocation();
   return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: location.pathname }} />;
+}
+
+function RequireAdmin() {
+  return useAuth().user?.role === 'ADMIN' ? <Outlet /> : <Navigate to="/" replace />;
 }
 
 export function App() {
@@ -23,6 +28,9 @@ export function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<EventsPage />} />
             <Route path="/bookings" element={<BookingsPage />} />
+            <Route element={<RequireAdmin />}>
+              <Route path="/admin" element={<AdminPage />} />
+            </Route>
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
