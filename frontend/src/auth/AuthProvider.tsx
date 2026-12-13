@@ -18,6 +18,7 @@ function storedSession(): Session | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState(storedSession);
   const [notice, setNotice] = useState<string | null>(null);
+  const [loggedOut, setLoggedOut] = useState(false);
 
   const end = useCallback((reason: string | null) => {
     localStorage.removeItem(STORAGE_KEY);
@@ -32,6 +33,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     setNotice(null);
+    setLoggedOut(false);
     setSession(next);
   }, []);
 
@@ -54,15 +56,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       user: session?.user ?? null,
       notice,
+      loggedOut,
       login,
       register: async (name, email, password) => {
         await apiRequest('/auth/register', { method: 'POST', body: { name, email, password } });
         await login(email, password);
       },
-      logout: () => end(null),
+      logout: () => {
+        setLoggedOut(true);
+        end(null);
+      },
       request,
     }),
-    [session, notice, login, end, request],
+    [session, notice, loggedOut, login, end, request],
   );
 
   return <AuthContext value={auth}>{children}</AuthContext>;

@@ -9,9 +9,13 @@ import { EventsPage } from './pages/EventsPage';
 
 /** These guards only shape the interface. The API enforces the real access rules. */
 function RequireAuth() {
-  const { user } = useAuth();
+  const { user, loggedOut } = useAuth();
   const location = useLocation();
-  return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  return user ? (
+    <Outlet />
+  ) : (
+    <Navigate to="/login" replace state={loggedOut ? null : { from: location.pathname }} />
+  );
 }
 
 function RequireAdmin() {

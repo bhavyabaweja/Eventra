@@ -6,6 +6,8 @@ export interface Auth {
   user: User | null;
   /** Why the last session ended, to show on the login page. */
   notice: string | null;
+  /** True after choosing to log out, so the next login does not return to that page. */
+  loggedOut: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
