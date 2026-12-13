@@ -7,6 +7,7 @@ import type { BookingService } from './modules/bookings/booking.service.js';
 import { createEventRouter } from './modules/events/event.routes.js';
 import type { EventService } from './modules/events/event.service.js';
 import { errorHandler } from './shared/error-handler.js';
+import { NotFoundError } from './shared/errors.js';
 
 /** Everything the HTTP layer needs, wired together in composition-root.ts. */
 export interface AppDependencies {
@@ -32,6 +33,10 @@ export function createApp(dependencies: AppDependencies): Express {
   app.use('/api/events', createEventRouter(dependencies.eventService, dependencies.tokenVerifier));
 
   app.use('/api', createBookingRouter(dependencies.bookingService, dependencies.tokenVerifier));
+
+  app.use(() => {
+    throw new NotFoundError('ROUTE_NOT_FOUND', 'No such endpoint');
+  });
 
   // Must be registered last so it catches errors from everything above
   app.use(errorHandler);

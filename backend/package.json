@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Eventra backend API",
   "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "seed:admin": "tsx src/seed.ts",
     "test": "vitest run",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
