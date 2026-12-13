@@ -24,6 +24,13 @@ describe('seedDemoEvents', () => {
     expect(all.some((event) => event.seatsAvailable === 0)).toBe(true);
   });
 
+  it('keeps a deployed demo stocked for at least two months', async () => {
+    await seedDemoEvents(events, now);
+
+    const inTwoMonths = new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000);
+    expect((await stored()).every((event) => event.startsAt > inTwoMonths)).toBe(true);
+  });
+
   it('can be run again without duplicating or changing anything', async () => {
     await seedDemoEvents(events, now);
     const before = await stored();
