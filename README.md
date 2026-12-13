@@ -95,15 +95,15 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel, Render and Neon.
 | ![Events](docs/screenshots/events.jpg)           | ![Booking dialog](docs/screenshots/booking.jpg) |
 | ![Event grid](docs/screenshots/events-grid.jpg)  | ![Login](docs/screenshots/login.jpg)            |
 | ![My bookings](docs/screenshots/my-bookings.jpg) | ![Admin](docs/screenshots/admin.jpg)            |
-| ![New event](docs/screenshots/admin-form.jpg)    |                                                 |
+| ![New event](docs/screenshots/admin-form.jpg)    | ![Registration](docs/screenshots/register.jpg)  |
 
 | Mobile: landing                                                                           | Mobile: events                                                                     | Mobile: bookings                                                                       |
 | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/mobile-landing.jpg" width="240" alt="Landing page on a phone"> | <img src="docs/screenshots/mobile-events.jpg" width="240" alt="Events on a phone"> | <img src="docs/screenshots/mobile-bookings.jpg" width="240" alt="Bookings on a phone"> |
 
-| Mobile: admin                                                                              |
-| ------------------------------------------------------------------------------------------ |
-| <img src="docs/screenshots/mobile-admin.jpg" width="240" alt="Admin dashboard on a phone"> |
+| Mobile: admin                                                                              | Mobile: sign in                                                                         | Mobile: registration                                                                            |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/mobile-admin.jpg" width="240" alt="Admin dashboard on a phone"> | <img src="docs/screenshots/mobile-login.jpg" width="240" alt="Sign-in page on a phone"> | <img src="docs/screenshots/mobile-register.jpg" width="240" alt="Registration page on a phone"> |
 
 ## Test report
 
@@ -112,7 +112,7 @@ Run on 13 December 2026 with `npm test` in each folder.
 | Suite                                           | Test files | Tests | Result   |
 | ----------------------------------------------- | ---------- | ----- | -------- |
 | Backend (unit and integration, real PostgreSQL) | 22         | 405   | all pass |
-| Frontend (React Testing Library)                | 6          | 39    | all pass |
+| Frontend (React Testing Library)                | 6          | 43    | all pass |
 
 Backend coverage (`npm run test:coverage`): 97.2% statements, 95.1% branches, 100% functions.
 
@@ -123,7 +123,7 @@ and dialog in that run reported no violations; it does not replace testing with 
 ## My AI Usage
 
 **Tools:** Claude Code (Anthropic) and Google Stitch. Commits Claude Code helped with carry a
-`Co-authored-by` trailer. Stitch generated the landing page design and its images, which Claude
+`Co-authored-by` trailer. Stitch generated the landing and sign-in page designs and their images, which Claude
 Code then rebuilt as React components, replacing claims the app does not support.
 
 **How it was used:**
